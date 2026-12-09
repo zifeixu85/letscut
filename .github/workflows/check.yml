@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   macos:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Picture analysis (aicut-vision) is built from source, Xcode is on the runner.
+      # Picture analysis (aicut-vision) is built from source with the runner's Xcode; it needs the macOS 26 SDK.
       - run: brew install ffmpeg
       - run: mkdir -p bin && xcrun swiftc -O -parse-as-library -target arm64-apple-macos14.0 native/aicut-vision/main.swift -o bin/aicut-vision
       - run: pnpm typecheck
