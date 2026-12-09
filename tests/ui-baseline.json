@@ -1,0 +1,11 @@
+{
+  "native-dialog": {
+    "private/workbenches/localize/web/panels/BatchMenu.tsx": 1,
+    "private/workbenches/localize/web/panels/WatchPanel.tsx": 1
+  },
+  "shared-copy": {
+    "src/web/preview/Popover.tsx": 1,
+    "src/web/voices/ui.tsx": 1,
+    "private/workbenches/localize/web/ui.tsx": 4
+  }
+}

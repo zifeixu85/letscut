@@ -1,0 +1,47 @@
+/* 样板页自己的版式（只在开发时打开） */
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-ui); font-size: var(--fs-md); }
+.gl { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; display: grid; gap: 28px; }
+.gl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.gl-head h1 { margin: 0 0 6px; font-size: var(--fs-hero); font-weight: 900; letter-spacing: -0.02em; }
+.gl-head p { margin: 0; max-width: 64ch; color: var(--text-2); line-height: 1.7; }
+.gl-sec { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+.gl-sec h2 { margin: 0; font-size: var(--fs-lg); font-weight: 800; }
+.gl-sec h2 code, .gl-th b { font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
+.gl-note { margin: 0; color: var(--text-3); font-size: var(--fs-sm); max-width: 80ch; line-height: 1.6; }
+.gl-table { display: grid; gap: 2px; overflow-x: auto; }
+.gl-tr { display: grid; grid-template-columns: 200px repeat(6, minmax(110px, 1fr)); align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.gl-hr { border-bottom: 0; padding-bottom: 0; }
+.gl-th { display: grid; gap: 2px; }
+.gl-th small, .gl-td small, .gl-cell small { color: var(--text-3); font-size: var(--fs-xs); }
+.gl-td { min-width: 0; display: flex; align-items: center; }
+.gl-td .field { width: 100%; }
+.gl-tabs { padding: 0; border-bottom: 0; }
+.gl-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.gl-cell { display: grid; gap: 6px; justify-items: start; min-width: 90px; }
+.gl-wide { min-width: 240px; }
+.gl-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gl-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gl-sub { margin: 18px 0 10px; font-size: var(--fs-sm); font-weight: 650; color: var(--text-2); }
+.gl-page-box { min-height: 340px; display: grid; place-items: center; }
+.gl-box { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; min-height: 220px; }
+.gl-menu-host { position: relative; height: 190px; }
+.gl-menu-host .menu { left: 0; right: auto; top: 0; animation: none; }
+.gl-tasks { display: grid; gap: 10px; max-width: 720px; }
+.gl-task-row { display: grid; grid-template-columns: 160px 1fr; align-items: center; gap: 12px; }
+.gl-task-row small { color: var(--text-3); font-size: var(--fs-xs); }
+
+/* AI 卡片选中的对比（ai-select-section.tsx）。「改后」只在这里改样子 */
+.gl-ai-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; align-items: start; }
+.gl-ai-card { position: relative; display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+.gl-ai-cap { color: var(--text-3); font-size: var(--fs-xs); font-family: var(--font-mono); }
+.gl-ai-meta { display: block; color: var(--text-3); font-size: var(--fs-xs); }
+.gl-ai-card .audio-row { grid-template-columns: 30px minmax(0, 1fr); }
+/* 小标签的选中（样板页这一节的排版） */
+.gl-chip-compare { display: grid; grid-template-columns: minmax(0, 520px); gap: 16px; }
+.gl-chip-col { display: grid; gap: 10px; align-content: start; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+.gl-chip-h { margin: 0; font-size: var(--fs-md); font-weight: 700; }
+.gl-chip-note { margin: 0; font-size: var(--fs-xs); color: var(--text-3); }
+.gl-chip-rows { display: grid; gap: 10px; }
+.gl-chip-rows small { display: block; margin-bottom: 4px; font-size: var(--fs-xs); color: var(--text-3); }
+.gl-chip-line { display: flex; flex-wrap: wrap; gap: 6px; }
+.gl-chip-ratio { margin: 0; font-size: var(--fs-xs); font-family: var(--font-mono); color: var(--text-2); }

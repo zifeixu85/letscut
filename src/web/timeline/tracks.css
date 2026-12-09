@@ -1,0 +1,49 @@
+/* track heads: drag to reorder, rename in place, the track menu's volume panel */
+.tl-head.can-drag { cursor: grab; }
+.tl-head.dragging { background: var(--accent-soft); cursor: grabbing; }
+.tl-head .tl-name { cursor: text; flex: 1; min-width: 0; }
+.tl-head .tl-name:hover { color: var(--text); }
+.tl-rename { flex: 1; min-width: 0; height: 22px; padding: 0 6px; border: 1px solid var(--accent); border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-sm); font-weight: 600; outline: none; }
+.lane.lifting { background: var(--accent-soft); }
+.tl-drop-line { position: absolute; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--accent); z-index: 6; pointer-events: none; }
+.tl-drop-line::before { content: ""; position: absolute; left: 4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.tl-vol { width: 248px; padding: 12px 12px 10px; display: grid; gap: 10px; }
+.tl-vol-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: var(--fs-sm); color: var(--text-2); }
+.tl-vol-head span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-vol-head b { font: 650 var(--fs-md) var(--font-mono); color: var(--text); font-variant-numeric: tabular-nums; }
+.tl-vol input[type="range"] { width: 100%; }
+.tl-vol-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tl-vol-foot span { font-size: var(--fs-xs); color: var(--text-3); line-height: 1.35; }
+.tl-vol .btn { flex: none; width: auto; }
+/* the ⋯ button shows on hover, so the name keeps its room the rest of the time */
+.tl-head:not(:hover):not(:focus-within) .tl-more { display: none; }
+
+/* music ducking curve on music clips (core/speech-spans: the same curve as preview and export) */
+.clip-duck { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.clip-duck-shade { fill: color-mix(in oklch, var(--bg-sunken) 55%, transparent); }
+.clip-duck-line { fill: none; stroke: color-mix(in oklch, var(--k) 45%, var(--text)); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.clip-duck text { font: 600 10px var(--font-mono); fill: var(--text-2); }
+
+/* The ruler stays at the top while the tracks scroll up and down, the track names stay on the left while they scroll
+   sideways, the corner stays on both. One scroller for both directions, so the browser keeps them in
+   step with the tracks (no frame late). Its sideways bar is the one drawn under the timeline (.tl-hbar). */
+.timeline .tl-body { overflow: auto; }
+.timeline .tl-body::-webkit-scrollbar { width: 10px; height: 0; }
+.timeline .tl-body::-webkit-scrollbar-track { background: transparent; }
+.timeline .tl-body::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 6px; border: 2px solid var(--bg-sunken); }
+.timeline .tl-body::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+.timeline .tl-scroll { overflow: visible; }
+/* the names cover the ruler and the tracks that slide under them; the corner covers the names that scroll up */
+.timeline .tl-heads { z-index: 8; }
+.timeline .tl-head-spacer { position: sticky; top: 0; z-index: 2; background: var(--surface); }
+/* the ruler over the playhead's line, which runs on below it */
+.timeline .ruler { z-index: 7; }
+.playhead-handle { position: absolute; top: 0; bottom: -1px; left: 0; width: 0; pointer-events: none; }
+.playhead-handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--accent); }
+.playhead-handle span { position: absolute; top: 0; left: -6px; width: 12px; height: 14px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%); }
+
+/* a switched-off clip (停用, V): faded and striped with a small 停用 tag; it stays where it is */
+.clip.off { opacity: 0.5; }
+.clip.off.sel { opacity: 0.75; }
+.clip.off::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in oklch, var(--text) 22%, transparent) 6px 8px); }
+.clip-label em.clip-off { font-style: normal; font-weight: 700; font-size: 10px; padding: 0 4px; margin-right: 4px; border-radius: 4px; background: var(--text); color: var(--bg); }

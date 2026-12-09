@@ -1,0 +1,13 @@
+{
+  "name": "letscut",
+  "owner": {
+    "name": "Letscut contributors"
+  },
+  "plugins": [
+    {
+      "name": "ai-video-workbench",
+      "source": "./plugins/ai-video-workbench",
+      "category": "creativity"
+    }
+  ]
+}

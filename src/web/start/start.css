@@ -1,0 +1,97 @@
+/* Home page (design v9): the composer on top, the four
+   workbenches as big entries, recent projects. Own classes (hs-…), built on the shared tokens. */
+
+
+.hs-top .hs-sp { flex: 1; }
+.hs-main { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 56px clamp(16px, 4vw, 32px) 72px; display: flex; flex-direction: column; gap: 48px; }
+
+/* hero + composer */
+.hs-hero { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.hs-hero h1 { margin: 0; font-size: clamp(26px, 1.6vw + 14px, 36px); line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; }
+.hs-lede { margin: 0 0 6px; color: var(--text-2); font-size: var(--fs-md); }
+
+.hs-composer { position: relative; width: 100%; max-width: 820px; text-align: left; border-radius: 16px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-soft); padding: 14px 16px 10px; display: flex; flex-direction: column; gap: 10px; transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+.hs-composer:focus-within { border-color: color-mix(in oklch, var(--accent) 55%, var(--line-strong)); }
+.hs-composer.over { border: 2px dashed var(--accent); background: color-mix(in oklch, var(--accent) 7%, var(--surface)); }
+.hs-composer textarea { border: 0; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-lg); line-height: 1.6; resize: none; outline: none; padding: 2px 0; width: 100%; min-height: 72px; }
+.hs-composer textarea::placeholder { color: var(--text-3); }
+
+.hs-files { display: flex; flex-wrap: wrap; gap: 6px; }
+.hs-file { display: inline-flex; align-items: center; gap: 6px; height: 30px; max-width: 280px; padding: 0 4px 0 10px; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); color: var(--text); font-size: var(--fs-sm); }
+.hs-file > em { font-style: normal; color: var(--text-3); flex: none; }
+.hs-file > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.hs-file.scene { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.hs-file.error { border-color: var(--danger); }
+.hs-file .icon-btn { width: 22px; height: 22px; flex: none; }
+
+.hs-foot { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.hs-foot .hs-sp { flex: 1; }
+.hs-foot .am-picker { flex: none; }
+.hs-foot .am-button { height: 32px; font-size: var(--fs-sm); border-color: transparent; background: transparent; }
+.hs-foot .am-button:hover { background: var(--surface-2); border-color: var(--line); }
+.hs-foot .am-menu { position-area: block-start span-inline-start; }
+.hs-attach { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: var(--r-md); border: 0; background: transparent; color: var(--text-2); font-size: var(--fs-sm); }
+.hs-attach:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+/* on: body text on the light theme fill with a theme-colour edge, as every chosen chip; it has no border of its own */
+.hs-explore.on { background: var(--accent-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
+/* 开始: the brand orange with white text when there is something to start; a quiet grey key while the box is empty
+   (a faded orange with white text read as broken). Same icon as the editor chat's send. */
+/* when longer words push 「开始」 onto its own line (English), it stays at the right end */
+.hs-go { margin-left: auto; }
+.hs-go.btn.primary { min-width: 84px; justify-content: center; background: var(--accent-fill); color: var(--accent-fill-ink); font-weight: 650; }
+.hs-go.btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-fill) 88%, black); }
+.hs-go.btn.primary:disabled { opacity: 1; background: var(--surface-3); color: var(--text-3); }
+
+/* the small pickers in the composer foot (方式、尺寸) */
+.hs-pick { position: relative; }
+.hs-pick > button { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 9px; border-radius: var(--r-md); border: 1px solid transparent; background: transparent; color: var(--text-2); font-size: var(--fs-sm); white-space: nowrap; }
+.hs-pick > button:hover:not(:disabled), .hs-pick > button[aria-expanded="true"] { background: var(--surface-2); border-color: var(--line); color: var(--text); }
+.hs-pick > button b { font-weight: 600; color: var(--text); }
+.hs-pick > button svg { transform: rotate(-90deg); color: var(--text-3); }
+.hs-menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 60; min-width: 250px; padding: 6px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-pop); display: grid; gap: 2px; animation: pop var(--dur-fast) var(--ease); }
+.hs-menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 9px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text); text-align: left; font-size: var(--fs-md); }
+.hs-menu button:hover, .hs-menu button:focus-visible { background: var(--surface-2); }
+.hs-menu button.on { background: var(--surface-3); }
+.hs-menu button > span { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.hs-menu button small { color: var(--text-3); font-size: var(--fs-xs); }
+.hs-menu button > svg { color: var(--accent); flex: none; }
+
+.hs-alt { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 6px; color: var(--text-3); font-size: var(--fs-sm); }
+.hs-alt .btn.ghost { height: 28px; }
+
+/* sections */
+.hs-sec { display: flex; flex-direction: column; gap: 14px; }
+.hs-sec-h { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.hs-sec-h h2 { margin: 0; font-size: var(--fs-lg); font-weight: 750; }
+.hs-sec-h p { margin: 0; color: var(--text-3); font-size: var(--fs-sm); }
+
+/* the four workbenches */
+.hs-wb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+/* 工作台卡片是一块面板（第二轮第 5 件）：不画边、不画彩条，悬停只亮一层；工作台的颜色只在图标上 */
+.hs-wb { --hs-wb-ink: var(--wb-accent); position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 14px; border-radius: var(--r-lg); border: 0; background: var(--surface); box-shadow: var(--hl); color: inherit; text-align: left; cursor: pointer; transition: background var(--dur-fast); }
+:root[data-theme="light"] .hs-wb { --hs-wb-ink: color-mix(in oklch, var(--wb-accent) 78%, black); }
+
+.hs-wb:hover { background: var(--surface-2); }
+.hs-wb:active { background: var(--surface-3); }
+.hs-wb:focus-visible { outline: 2px solid var(--wb-accent); outline-offset: 2px; }
+.hs-wb-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 4px; }
+.hs-wb-top b { white-space: nowrap; font-size: var(--fs-lg); font-weight: var(--fw-bold); }
+.hs-wb-icon { flex: none; width: var(--h-md); height: var(--h-md); border-radius: var(--r-md); background: color-mix(in oklch, var(--wb-accent) 16%, transparent); color: var(--hs-wb-ink); display: inline-flex; align-items: center; justify-content: center; }
+.hs-wb-badge { font-size: var(--fs-xs); font-weight: var(--fw-medium); padding: 0 6px; border-radius: var(--r-sm); color: var(--text-2); background: var(--surface-3); white-space: nowrap; }
+.hs-wb-tag { color: var(--text); font-size: var(--fs-md); font-weight: var(--fw-medium); }
+.hs-wb-desc { color: var(--text-2); font-size: var(--fs-sm); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hs-wb-who { margin-top: auto; padding-top: 4px; color: var(--text-3); font-size: var(--fs-xs); }
+
+@media (max-width: 1000px) {
+  .hs-wb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .hs-main { padding-top: 32px; gap: 36px; }
+  .hs-wb-grid { grid-template-columns: minmax(0, 1fr); }
+  .hs-foot .am-agent { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-wb, .hs-wb:hover { transition: none; transform: none; }
+}
+
+.hs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

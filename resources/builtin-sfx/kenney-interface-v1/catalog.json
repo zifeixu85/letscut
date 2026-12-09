@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "packId": "kenney-interface-v1",
+  "displayName": "基础提示音",
+  "sourceUrl": "https://kenney.nl/assets/interface-sounds",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "Kenney (www.kenney.nl), Interface Sounds 1.0",
+  "licenseSha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+  "archiveSha256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232",
+  "entries": [
+    { "file": "Audio/click_001.ogg", "name": "轻点提示", "category": "ui", "tags": ["提示", "轻点", "强调", "短音效"], "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9", "sizeBytes": 4876 },
+    { "file": "Audio/click_005.ogg", "name": "极短点击", "category": "ui", "tags": ["点击", "短促", "按钮", "短音效"], "sha256": "a3ee7ebb036bc3cdc218ae52bb27548c4f49bcf07505274f8b61b1af8236acc2", "sizeBytes": 4410 },
+    { "file": "Audio/confirmation_001.ogg", "name": "确认提示", "category": "ui", "tags": ["确认", "完成", "肯定", "提示"], "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a", "sizeBytes": 8968 },
+    { "file": "Audio/confirmation_003.ogg", "name": "完成提示", "category": "ui", "tags": ["完成", "确认", "结论", "提示"], "sha256": "3091bf0be0497f825769ee0733ca7bdc3bcd59bd6c6e8f2ba8f93d580ff38022", "sizeBytes": 9535 },
+    { "file": "Audio/switch_001.ogg", "name": "电子切换", "category": "transition", "tags": ["切换", "转场", "段落", "电子"], "sha256": "3b74efad87f1e69dbd1d05c5ad952ab90859b5a3d11da6ec5bd79b4f03b42afa", "sizeBytes": 6753 },
+    { "file": "Audio/open_001.ogg", "name": "电子展开", "category": "transition", "tags": ["展开", "开场", "界面", "电子"], "sha256": "a27c6bb0df7da1e6af5dd5937593c98bc58b6e513f42fe6a3254cd6a6949c648", "sizeBytes": 9834 },
+    { "file": "Audio/close_001.ogg", "name": "电子收起", "category": "transition", "tags": ["收起", "收尾", "界面", "电子"], "sha256": "44af8249b933e0fd35ec957a638bb1a0b01f85b53fbe9674bf77bd3ca3168ef4", "sizeBytes": 9915 },
+    { "file": "Audio/error_001.ogg", "name": "错误提醒", "category": "reaction", "tags": ["错误", "提醒", "反差", "提示"], "sha256": "46e67425d16339772e8d328fb36a49426c9467418686e11beeb71ff84b0f6433", "sizeBytes": 7373 }
+  ]
+}

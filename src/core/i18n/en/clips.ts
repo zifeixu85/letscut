@@ -1,0 +1,32 @@
+import type { Shape } from "../types.ts";
+import type { clips as zh } from "../zh/clips.ts";
+
+export const clips = {
+  "settings.defaultsTitle": "What new clips start with",
+  "settings.defaultsHint": "Clips added from the candidates start from these. You can still change each clip under “Arrange clips”; clips already added are not affected.",
+  "settings.shortPlatform": "Short clips go to",
+  "settings.longPlatform": "Long clips go to",
+  "settings.captionTemplate": "Caption template",
+  "settings.shortOpening": "Short clip opening",
+  "settings.longOpening": "Long clip opening",
+  "settings.coverLayout": "Cover layout",
+  "settings.endCard": "Add a follow card at the end",
+  "settings.endCardHint": "The last 4 seconds of each clip show your account and a call to follow",
+  "settings.brandTitle": "End card account",
+  "settings.brandHint": "New clip tasks use this account. If it is empty, the last task’s account is reused.",
+  "settings.brandName": "Account name",
+  "settings.brandNameExample": "e.g. Lin Xia",
+  "settings.brandHandle": "Account ID",
+  "settings.brandHandleExample": "@your_account",
+  "settings.brandCta": "Call to action",
+  "settings.brandCtaExample": "Follow me for the next one",
+  "settings.brandTagline": "Next episode teaser",
+  "settings.brandTaglineExample": "Optional",
+  "settings.brandAccent": "Accent color",
+  "settings.brandAccentLabel": "Accent color for the end card and cover",
+  "settings.exportTitle": "Export",
+  "settings.exportHint": "Each batch of clips is rendered and checked in the app, then the whole folder goes to the export location set under Export.",
+  "settings.draft": "Also create a project file for other editors by default",
+  "settings.draftHint": "On the export page, “Also create a project file for other editors” starts ticked",
+  "settings.optionTip": (p: { name: string; hint: string }) => `${p.name}: ${p.hint}`,
+} satisfies Shape<typeof zh>;

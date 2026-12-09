@@ -1,0 +1,18 @@
+Letscut
+Copyright 2026 Letscut contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes third-party software and assets under their own licenses, listed with
+their license texts in THIRD-PARTY-NOTICES.md. Among them:
+
+- FFmpeg (https://ffmpeg.org), under the GNU Lesser General Public License,
+  version 2.1 or later. The app ships FFmpeg 7.1.1 built from unmodified source by
+  scripts/build-ffmpeg-lgpl.sh, as separate programs the app runs; you may replace
+  them with your own build.
+- whisper.cpp (MIT, the ggml authors) and the Whisper model (MIT, OpenAI).
+- The RNNoise denoise model (BSD-3-Clause, Xiph.Org Foundation and contributors).
+- Fonts under the SIL Open Font License 1.1, and interface sounds by Kenney (CC0).
+
+The Letscut name and logo are not licensed under the Apache License
+(see its section 6); please do not use them for modified versions without permission.

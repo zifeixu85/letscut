@@ -1,0 +1,33 @@
+import type { Shape } from "../types.ts";
+import type { workbenches as zh } from "../zh/workbenches.ts";
+
+export const workbenches = {
+  "editor.name": "Editor",
+  "editor.tagline": "Chat and templates for faster editing",
+  "editor.description": "Edit by transcript, revise with the AI in chat, caption templates, music and sound effects, motion graphics. Export a video or a project file for other editors.",
+  "editor.audience": "People who edit and want to finish faster",
+  "package.name": "Packaging",
+  "package.tagline": "Polish a talking-head video",
+  "package.description": "Shrink the speaker into picture-in-picture, cut in footage, turn numbers into charts, add titles and motion. Apply a whole look in one click.",
+  "package.audience": "Anyone who wants a more convincing video",
+  "localize.name": "Localize",
+  "localize.tagline": "One video, many languages",
+  "localize.description": "Transcribe the speech, translate for each market, make a separate video and captions per language with optional voiceover. Works in batches and on watched folders.",
+  "localize.audience": "Exporters and cross-border sellers",
+  "clips.name": "Clips",
+  "clips.tagline": "Cut long videos into short clips by topic",
+  "clips.description": "Turn an hour-or-two interview or livestream into clips of a few to twenty minutes, by topic, with captions, covers and outros.",
+  "clips.audience": "Interviews, podcasts and livestream clippers",
+  "remix.name": "Remix",
+  "remix.tagline": "One batch of footage, many videos",
+  "remix.description": "Give it a batch of footage and a brief, and it remixes dozens of different videos by structure and rhythm.",
+  "remix.audience": "E-commerce, ads and multi-account creators",
+  "record.name": "Screen Recorder",
+  "record.tagline": "Record the screen, camera and voice",
+  "record.description": "Pick a screen or window, microphone and camera in a bar on your desktop; the three recordings are lined up in a new project, ready to tidy in the editor.",
+  "record.audience": "People recording demos, tutorials and walkthroughs",
+  "storyboard.name": "Storyboard",
+  "storyboard.tagline": "Turn an idea into a full video",
+  "storyboard.description": "Write the script, then plan the shots, and approve each step before it is made: code animation for explainers, AI images and video for realistic shots, consistent characters and scenes, with voiceover and captions put together.",
+  "storyboard.audience": "Explainers, science and short story videos",
+} satisfies Shape<typeof zh>;

@@ -1,0 +1,109 @@
+/* 共享控件（src/web/ui/**）。只用 tokens.css 里的 token；颜色跟着所在页面的主色（--accent）走。
+   规范见 docs/design-system.md。 */
+
+/* ── 步骤条 ── */
+.ui-steps { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-lg); background: var(--bg-sunken); border: 1px solid var(--line); overflow-x: auto;
+  /* room for every step's name on one line (--ui-steps-n is set by StepBar): a header (.ui-head) puts the bar under the title when it does not fit beside it */
+  min-width: calc(var(--ui-steps-n, 5) * 126px); }
+@media (max-width: 820px) { .ui-steps { min-width: 0; } }
+/* a page header: title and step bar side by side, the step bar on its own line below when there is not room (审视清单第 1 条) */
+.ui-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.ui-head > .ui-head-steps { flex: 1 1 0; }
+.ui-step {
+  flex: 1 1 0; min-width: 120px; display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  border: 1px solid transparent; border-radius: var(--r-md); background: transparent; color: var(--text-2);
+  font: inherit; text-align: left; cursor: pointer; transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.ui-step:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+.ui-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ui-step:active:not(:disabled) { transform: translateY(1px); }
+.ui-step:disabled { cursor: not-allowed; color: var(--text-3); }
+.ui-step-num {
+  flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px solid var(--text-3); color: var(--text-2); font-size: var(--fs-xs); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums;
+}
+.ui-step-text { display: grid; min-width: 0; line-height: 1.35; }
+.ui-step-text b { font-size: var(--fs-md); font-weight: var(--fw-medium); white-space: nowrap; } /* a name never breaks mid-word (「识别与分 / 析」) */
+.ui-step-text small { font-size: var(--fs-xs); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/*
+  三种状态各自一眼分得清，亮暗两套都量过（tests/ui-stepbar.test.ts 用同一份 token 算，非文字的状态标记 ≥ 3:1）：
+  - 当前：整格主色描边 + 浅主色底，编号实心主色白字，名字加粗；
+  - 做完了：编号是主色圆圈里一个 ✓（不填色，和当前分开）；
+  - 能去：编号灰色实线圈；还没到：灰色虚线圈，字变淡。
+*/
+.ui-step.on { background: var(--accent-soft); border: 1.5px solid var(--accent); color: var(--text); padding: 7.5px 11.5px; }
+.ui-step.on .ui-step-num { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-fill-ink); }
+.ui-step.on .ui-step-text b { font-weight: var(--fw-bold); }
+/* the current step's second line sits on the light theme fill: --text-3 there was 4.1:1 */
+.ui-step.on .ui-step-text small { color: var(--text-2); }
+.ui-step.done .ui-step-num { background: transparent; border-color: var(--accent); color: var(--accent); }
+.ui-step:disabled .ui-step-num { border-style: dashed; color: var(--text-3); }
+
+/* ── 骨架 ── */
+.ui-skeleton-group { display: grid; gap: 8px; width: 100%; }
+.ui-skeleton {
+  display: block; max-width: 100%; border-radius: var(--r-sm);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%; animation: ui-shimmer 1.4s linear infinite;
+}
+.ui-skeleton.round { border-radius: 999px; }
+@keyframes ui-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .ui-skeleton { animation: none; } }
+
+/* ── 转圈的两个尺寸（本体在 app.css 的 .spin） ── */
+.spin.sm { width: 10px; height: 10px; border-width: 1.5px; }
+
+/* ── 工作台色点（设置左栏、设置页标题） ── */
+.ui-dot { background: var(--accent-fill); }
+
+/* ── 设置 › 外观 › 主题色 ── */
+.ui-accent-set { display: grid; gap: 10px; margin-top: 18px; }
+.ui-accent-set h3 { margin: 0; }
+.ui-accent-set .seg { justify-self: start; }
+.ui-accent-rows { display: grid; gap: 2px; }
+.ui-accent-rows.off { opacity: 0.4; }
+.ui-accent-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 10px; min-height: 32px; font-size: var(--fs-md); color: var(--text-2); }
+.ui-swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.ui-swatch {
+  position: relative; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--accent-fill); transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast);
+}
+.ui-swatch:hover:not(:disabled) { transform: scale(1.08); }
+.ui-swatch:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.ui-swatch:disabled { cursor: default; }
+.ui-swatch.on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+/* the default colour of that row: a small dot at the corner */
+.ui-swatch.def::after { content: ""; position: absolute; right: -2px; top: -2px; width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); border: 1.5px solid var(--surface); }
+
+/* ── 后台任务的一行（TaskLine） ── */
+.ui-task { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; font-size: var(--fs-sm); color: var(--text-2); }
+.ui-task-label { color: var(--text); font-weight: var(--fw-medium); }
+.ui-task-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; }
+.ui-task-hint { font-size: var(--fs-xs); color: var(--text-3); }
+.ui-task .spin { color: var(--accent); }
+.ui-task.ai .spin { color: var(--ai); }
+.ui-task.ok .ui-task-text { color: var(--ok); }
+.ui-task.danger .ui-task-text { color: var(--danger); }
+.ui-task.warn .ui-task-text { color: var(--warn); }
+.ui-task-bar { flex: 1 0 100%; height: 3px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.ui-task-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left center; transition: transform var(--dur) var(--ease); }
+.ui-task.ai .ui-task-bar i { background: var(--ai); }
+.ui-step-num { position: relative; }
+.ui-step-flag { position: absolute; right: -2px; top: -2px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--bg-sunken); }
+.ui-step-flag.danger { background: var(--danger); }
+.ui-step-flag.warn { background: var(--warn); }
+.ui-step-text small.danger { color: var(--danger); }
+.ui-step-text small.warn { color: var(--warn); }
+
+/* ── 选中（AI 卡片也用主色）：全应用一个样子，跟着各工作台的主题色 ──
+   卡片、选项 .ui-pick：主色描边 + 浅主色底；没有边框的列表行 .ui-pick-row：浅主色底 + 左边一条主色。
+   选中由 .on / .active 表示。AI 给的东西选中也是这个样子；紫色只用来标来源（下面的 .ui-ai-made）。 */
+.ui-pick.on, .ui-pick.active, .ui-pick.on:hover, .ui-pick.active:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ui-pick-row.on, .ui-pick-row.active, .ui-pick-row.on:hover, .ui-pick-row.active:hover { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+/* 选中旁边的小标签（「正在用」）：正文色压浅主色底（主色字压浅主色底亮色下不到 4.5:1） */
+.ui-pick-tag { padding: 0 6px; border-radius: 999px; font-size: var(--fs-xs); font-weight: var(--fw-bold); line-height: 18px; white-space: nowrap; color: var(--text); background: var(--accent-soft); }
+/* AI 给的：右上角一个小标「AI 给的」（上面留一条放它，不压住第一行），只说来源，不表示选中。
+   紫色竖线去掉了（第二轮设计稿）；小标的字跟 <html lang>（src/web/lib/lang.ts） */
+.ui-ai-made { position: relative; padding-top: 20px; }
+.ui-ai-made::after { content: "AI 给的"; position: absolute; top: 0; right: 0; font-size: var(--fs-xs); font-weight: var(--fw-bold); line-height: 18px; color: var(--ai); pointer-events: none; }
+:root:lang(en) .ui-ai-made::after { content: "From AI"; }

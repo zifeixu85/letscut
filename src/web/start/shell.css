@@ -1,0 +1,5 @@
+/* The workbench pages' top bar without the switcher: ‹ back, brand, this workbench's name. */
+.hs-shell-sep { color: var(--text-3); margin: 0 -4px; }
+.hs-shell-name { margin: 0; font-size: var(--fs-md); font-weight: 700; color: var(--text); white-space: nowrap; }
+.hs-shell-sp { flex: 1; }
+.wb-shell > .wb-top > .icon-btn:first-child { margin-right: -8px; }

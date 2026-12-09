@@ -1,0 +1,52 @@
+{
+  "name": "ai-video-workbench",
+  "version": "2.0.0-alpha.5",
+  "description": "Letscut：默认的视频工具。在 Codex 对话里剪辑、包装、切片、做多语言版本、批量混剪，右侧打开可视编辑器和工作台；配音默认用设置里选的声音（可以是你复刻的声音）；导出成片或剪映草稿。",
+  "author": {
+    "name": "Letscut contributors"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "video",
+    "editing",
+    "talking-head",
+    "captions",
+    "packaging",
+    "clips",
+    "localization",
+    "remix",
+    "voiceover",
+    "jianying",
+    "剪辑",
+    "剪视频",
+    "口播",
+    "字幕",
+    "配音",
+    "包装",
+    "切片",
+    "多语言",
+    "混剪",
+    "剪映"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Letscut",
+    "shortDescription": "剪辑 · 包装 · 切片 · 多语言 · 混剪，右侧实时编辑",
+    "longDescription": "本地优先的视频工作台。Codex 负责对话，Letscut在右侧只显示编辑界面：文稿式剪辑、口癖/停顿/重录精修、字幕模板与停留时间、配乐与音效、用你复刻的声音配音、动态图形；包装台加画中画、素材画面、数据图表和多尺寸；切片台把长视频按主题切成短片；多语言台按市场出各语言版本；混剪台用一批素材批量出片。所有修改都能在编辑器里实时看到并撤销；导出 1080p 成片（自动质检）或可继续编辑的剪映草稿。素材原文件始终只读。",
+    "developerName": "Letscut contributors",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "用 Letscut 打开我最近的项目",
+      "把这个口播视频剪一下：删口癖、收紧停顿、加字幕",
+      "把这条长访谈切成几条短视频",
+      "给这条视频做包装：画中画、数据图表、竖屏版本",
+      "导出成剪映草稿"
+    ],
+    "brandColor": "#FF8A3D"
+  }
+}

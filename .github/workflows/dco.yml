@@ -1,0 +1,30 @@
+# Every commit in a pull request carries a Signed-off-by line (the Developer Certificate of Origin, see CONTRIBUTING.md).
+name: dco
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  sign-off:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: every commit is signed off
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            author=$(git log -1 --format='%an <%ae>' "$c")
+            if ! git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' "$c" | grep -qF "$author"; then
+              echo "::error::$(git log -1 --format='%h %s' "$c"): no Signed-off-by from $author"
+              missing=1
+            fi
+          done
+          if [ "$missing" = 1 ]; then
+            echo "Sign your commits with git commit -s; for ones you already made: git rebase --signoff $BASE, then push again."
+            exit 1
+          fi

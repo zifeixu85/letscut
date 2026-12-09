@@ -1,0 +1,30 @@
+/* 在线音效 plugin: the panel's 在线 tab and the settings row. */
+.online-panel { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1; padding: 0 8px 8px; }
+.online-search { display: flex; gap: 6px; align-items: center; }
+.online-search .search { flex: 1; min-width: 0; }
+.online-search .search input { width: 100%; }
+.online-start { display: grid; gap: 10px; padding: 8px 4px; }
+.online-start p { margin: 0; }
+.online-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.online-chips .chip { cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); }
+.online-chips .chip:hover { border-color: var(--line-strong); color: var(--text); }
+.online-chips .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.online-results { display: grid; gap: 4px; align-content: start; overflow-y: auto; flex: 1; min-height: 0; }
+.online-row { position: relative; align-items: flex-start; }
+.online-row .audio-main { position: relative; display: grid; gap: 1px; min-width: 0; }
+.online-row .audio-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.online-stats { font-size: var(--fs-xs); color: var(--text-2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.online-from { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: var(--fs-xs); color: var(--text-3); }
+.online-from a { color: inherit; text-underline-offset: 2px; }
+.online-from a:hover { color: var(--text); }
+.online-lic { padding: 0 5px; border: 1px solid var(--line); border-radius: var(--r-sm); line-height: 16px; white-space: nowrap; }
+.online-lic.credit { color: var(--warn); border-color: color-mix(in oklch, var(--warn) 40%, transparent); }
+.online-progress { position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; background: var(--accent); transform-origin: left; }
+.online-problem { margin: 4px; color: var(--warn); }
+.online-person { display: grid; gap: 6px; margin-top: 6px; padding: 10px; border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
+.online-person p { margin: 0; }
+.online-person-actions { display: flex; gap: 6px; }
+.online-person-actions a { text-decoration: none; }
+.online-foot { margin: 0; padding: 0 4px; font-size: var(--fs-xs); }
+.online-ask, .online-sources { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; align-items: center; }
+.online-sources label { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-sm); color: var(--text-2); cursor: pointer; }

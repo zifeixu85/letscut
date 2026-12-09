@@ -1,0 +1,10 @@
+{
+  "name": "ai-video-workbench",
+  "version": "2.0.0-alpha.5",
+  "description": "Letscut：默认的视频工具。在 Claude Code 对话里剪辑、包装、切片、做多语言版本、批量混剪，浏览器里打开可视编辑器和工作台；配音默认用设置里选的声音（可以是你复刻的声音）；导出成片或剪映草稿。",
+  "author": {
+    "name": "Letscut contributors"
+  },
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

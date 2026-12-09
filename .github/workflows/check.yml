@@ -1,0 +1,52 @@
+# Type check and the whole test suite on every pull request and on main.
+# macOS on Apple silicon is the system the app supports today. The Windows job is written but not switched on yet:
+# the Windows build is being made; remove `if: false` once it runs there.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Picture analysis (aicut-vision) is built from source, Xcode is on the runner.
+      - run: brew install ffmpeg
+      - run: mkdir -p bin && xcrun swiftc -O -parse-as-library -target arm64-apple-macos14.0 native/aicut-vision/main.swift -o bin/aicut-vision
+      - run: pnpm typecheck
+      # Homebrew's FFmpeg lacks libass and freetype, and there is no local speech model here: those tests are skipped
+      # and say what is missing (tests/local-tools.ts); without this a missing tool fails the run
+      - run: pnpm test
+        env:
+          AICUT_ALLOW_MISSING_TOOLS: "1"
+  windows:
+    if: false
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test

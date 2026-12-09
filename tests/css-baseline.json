@@ -1,0 +1,150 @@
+{
+  "font-size": {
+    "src/web/canvas/canvas.css": 14,
+    "src/web/generate/generate.css": 9,
+    "src/web/progressbar/progressbar.css": 1,
+    "src/web/start/start.css": 2,
+    "src/web/storyboard/storyboard.css": 11,
+    "src/web/styles/app.css": 1,
+    "src/web/styles/visuals.css": 13,
+    "src/web/timeline/tracks.css": 2,
+    "src/web/voices/voices.css": 4,
+    "private/workbenches/clips/web/clips.css": 49,
+    "private/workbenches/localize/web/localize.css": 27,
+    "private/workbenches/package/web/package.css": 8,
+    "private/workbenches/remix/web/remix.css": 23
+  },
+  "radius": {
+    "src/web/canvas/canvas.css": 15,
+    "src/web/components/export-check.css": 1,
+    "src/web/generate/generate.css": 10,
+    "src/web/progressbar/progressbar.css": 10,
+    "src/web/start/start.css": 3,
+    "src/web/storyboard/storyboard.css": 16,
+    "src/web/styles/app.css": 3,
+    "src/web/styles/visuals.css": 35,
+    "src/web/timeline/tracks.css": 2,
+    "src/web/transitions/transitions.css": 4,
+    "private/workbenches/clips/web/clips.css": 40,
+    "private/workbenches/localize/web/localize.css": 28,
+    "private/workbenches/package/web/package.css": 4,
+    "private/workbenches/remix/web/remix.css": 37
+  },
+  "font-weight": {
+    "src/web/canvas/canvas.css": 4,
+    "src/web/components/export-check.css": 1,
+    "src/web/generate/generate.css": 22,
+    "src/web/keys/keys.css": 4,
+    "src/web/music/music.css": 1,
+    "src/web/onboarding/onboarding.css": 2,
+    "src/web/progressbar/progressbar.css": 4,
+    "src/web/skills/skills.css": 4,
+    "src/web/start/shell.css": 1,
+    "src/web/start/start.css": 7,
+    "src/web/storage/storage.css": 1,
+    "src/web/storyboard/storyboard.css": 23,
+    "src/web/styles/app.css": 5,
+    "src/web/styles/visuals.css": 20,
+    "src/web/timeline/tracks.css": 4,
+    "src/web/transitions/transitions.css": 5,
+    "src/web/ui/gallery/gallery.css": 5,
+    "src/web/voices/voices.css": 17,
+    "private/workbenches/clips/web/clips.css": 54,
+    "private/workbenches/localize/web/localize.css": 57,
+    "private/workbenches/localize/web/settings.css": 1,
+    "private/workbenches/package/web/package.css": 21,
+    "private/workbenches/remix/web/remix.css": 47
+  },
+  "control-height": {
+    "src/web/canvas/canvas.css": 5,
+    "src/web/generate/generate.css": 4,
+    "src/web/progressbar/progressbar.css": 2,
+    "src/web/start/start.css": 4,
+    "src/web/storyboard/storyboard.css": 2,
+    "src/web/styles/app.css": 2,
+    "src/web/styles/visuals.css": 17,
+    "src/web/transitions/transitions.css": 2,
+    "src/web/voices/voices.css": 2,
+    "private/workbenches/clips/web/clips.css": 11,
+    "private/workbenches/localize/web/localize.css": 9,
+    "private/workbenches/package/web/package.css": 3,
+    "private/workbenches/remix/web/remix.css": 8
+  },
+  "color": {
+    "src/web/canvas/canvas.css": 14,
+    "src/web/components/components.css": 14,
+    "src/web/generate/generate.css": 4,
+    "src/web/music/music.css": 1,
+    "src/web/onboarding/onboarding.css": 1,
+    "src/web/progressbar/progressbar.css": 11,
+    "src/web/start/start.css": 2,
+    "src/web/storyboard/storyboard.css": 25,
+    "src/web/styles/app.css": 41,
+    "src/web/styles/visuals.css": 24,
+    "src/web/transitions/transitions.css": 3,
+    "src/web/voices/voices.css": 4,
+    "private/workbenches/clips/web/clips.css": 71,
+    "private/workbenches/localize/web/localize.css": 58,
+    "private/workbenches/localize/web/settings.css": 2,
+    "private/workbenches/package/web/package.css": 17,
+    "private/workbenches/remix/web/remix.css": 20
+  },
+  "outline-none": {
+    "src/web/canvas/canvas.css": 1,
+    "src/web/generate/generate.css": 2,
+    "src/web/styles/app.css": 1,
+    "src/web/styles/visuals.css": 1
+  },
+  "keyframes-dup": {
+    "src/web/styles/app.css": 1
+  },
+  "prefix": {
+    "src/web/canvas/canvas.css": 13,
+    "src/web/components/export-check.css": 1,
+    "src/web/generate/generate.css": 33,
+    "src/web/progressbar/progressbar.css": 7,
+    "src/web/scenes/scenes.css": 116,
+    "src/web/skills/skills.css": 8,
+    "src/web/sound/online.css": 1,
+    "src/web/storyboard/storyboard.css": 44,
+    "src/web/styles/visuals.css": 53,
+    "src/web/timeline/tracks.css": 7,
+    "src/web/voices/voices.css": 2,
+    "private/workbenches/clips/web/clips.css": 133,
+    "private/workbenches/localize/web/localize.css": 14,
+    "private/workbenches/package/web/package.css": 15,
+    "private/workbenches/remix/web/remix.css": 22
+  },
+  "global-override": {
+    "src/web/keys/keys.css": 1,
+    "src/web/progressbar/progressbar.css": 1,
+    "src/web/scenes/scenes.css": 1,
+    "src/web/start/shell.css": 1,
+    "src/web/styles/visuals.css": 29,
+    "src/web/timeline/tracks.css": 17,
+    "src/web/transitions/transitions.css": 1
+  },
+  "class-dup": {
+    "src/web/canvas/canvas.css": 1,
+    "src/web/generate/generate.css": 7,
+    "src/web/progressbar/progressbar.css": 2,
+    "src/web/scenes/scenes.css": 1,
+    "src/web/storyboard/storyboard.css": 5,
+    "src/web/styles/visuals.css": 7,
+    "src/web/voices/voices.css": 1,
+    "private/workbenches/clips/web/clips.css": 4,
+    "private/workbenches/localize/web/localize.css": 5,
+    "private/workbenches/package/web/package.css": 1,
+    "private/workbenches/remix/web/remix.css": 4
+  },
+  "shared-pick": {
+    "private/workbenches/clips/web/clips.css": 1
+  },
+  "fill-ink": {
+    "private/workbenches/localize/web/localize.css": 9
+  },
+  "chip-ink": {
+    "src/web/sound/online.css": 2,
+    "src/web/storyboard/storyboard.css": 1
+  }
+}

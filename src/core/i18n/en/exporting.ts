@@ -1,0 +1,32 @@
+import type { Shape } from "../types.ts";
+import type { exporting as zh } from "../zh/exporting.ts";
+
+export const exporting = {
+  title: "Export video",
+  resolution: "Resolution",
+  quality: "Quality",
+  fps: "Frame rate",
+  codec: "Codec",
+  format: "Format",
+  "q.low": "Lower",
+  "q.recommended": "Recommended",
+  "q.high": "Higher",
+  "qTip.low": "Smaller file. Good for sharing in chats and for previews",
+  "qTip.recommended": "Balances quality and size. Good for most platforms",
+  "qTip.high": "Better quality, bigger file. Good for final releases",
+  original: (p: { label: string }) => `${p.label} (original)`,
+  upscaleTip: "Larger than the project size: it will be scaled up and won't look sharper",
+  resolutionHint: "If unset, matches the project size",
+  fpsHint: "If unset, matches the project",
+  bitrate: (p: { n: string }) => `About ${p.n} Mbps`,
+  "h264Tip": "Most compatible: plays on every platform and device",
+  "hevcTip": "About 30% smaller at the same quality; older devices may not play it",
+  "mp4Tip": "The universal format; use it for sharing to platforms",
+  "movTip": "Common in the Apple ecosystem and in post-production tools",
+  estimate: (p: { size: string; w: number; h: number }) => `Estimated ${p.size}, ${p.w}×${p.h}, encoded with this computer's hardware`,
+  saveTo: (p: { folder: string }) => `Saved to ${p.folder}`,
+  folderFallback: "the export folder",
+  changeIn: "(change it in Settings › Export)",
+  export: "Export",
+  exportAnyway: "Export anyway",
+} satisfies Shape<typeof zh>;

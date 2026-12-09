@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "aicut": {
+      "command": "/Applications/Letscut.app/Contents/MacOS/Letscut",
+      "args": [
+        "/Applications/Letscut.app/Contents/Resources/app/dist/app/mcp.mjs"
+      ],
+      "env": {
+        "ELECTRON_RUN_AS_NODE": "1",
+        "AICUT_AUTHOR": "host",
+        "AICUT_SURFACE": "host"
+      },
+      "default_tools_approval_mode": "approve"
+    }
+  }
+}

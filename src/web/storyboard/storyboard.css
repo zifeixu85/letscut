@@ -1,0 +1,291 @@
+/* 编辑页的「分镜」看法 — the editor's own tokens; one main colour (the accent), neutrals around it. White text on the
+   filled accent. The process stays folded: AI 自查 is one line, opened on demand. */
+
+.sbv {
+  --sbv-fill: color-mix(in oklch, var(--accent) 84%, black);
+  --sbv-gutter: clamp(16px, 2vw, 24px);
+  position: relative; min-width: 0; min-height: 0; display: flex; background: var(--bg);
+}
+.sbv h1, .sbv h2, .sbv p { margin: 0; }
+.sbv .btn.primary { background: var(--sbv-fill); color: #fff; font-weight: 650; }
+.sbv .btn.primary:hover:not(:disabled) { background: color-mix(in oklch, var(--sbv-fill) 88%, white); }
+.sbv :is(button, textarea, input, summary, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sbv .muted { color: var(--text-3); }
+.sbv .t2 { color: var(--text-2); }
+.sbv .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.sbv .spacer { flex: 1; }
+.sbv-scroll { flex: 1; min-width: 0; overflow: auto; padding-bottom: 32px; container-type: inline-size; }
+.sbv-center { flex: 1; display: grid; place-items: center; }
+.sbv-scroll > .sbv-center { min-height: 100%; } /* a whole-page state inside the scrolling area (方向没出成) sits in the middle too */
+
+.sbv-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent); font-size: var(--fs-xs); font-weight: 650; white-space: nowrap; }
+.sbv-badge.warn { background: color-mix(in oklch, var(--warn) 18%, transparent); color: var(--warn); }
+
+/* empty and failed states */
+
+/* ── directions ─────────────────────────────────── */
+.sbv-pad { padding: 28px var(--sbv-gutter) 0; }
+.sbv-head { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+.sbv-head > div { flex: 1; min-width: 0; }
+.sbv-head h1 { font-size: 26px; font-weight: 800; letter-spacing: 0.01em; }
+.sbv-head p { margin-top: 6px; color: var(--text-3); font-size: var(--fs-sm); }
+.sbv-dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+/* side by side while each card keeps about 220px; narrower (a small window with the chat open) one under another */
+@container (max-width: 700px) { .sbv-dirs { grid-template-columns: 1fr; max-width: 640px; } }
+.sbv-dir { display: flex; flex-direction: column; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: border-color var(--dur-fast) var(--ease), transform var(--dur) var(--ease); }
+.sbv-dir:hover { border-color: var(--line-strong); }
+.sbv-dir.rec { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.sbv-dir .look { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: var(--sbv-bg); overflow: hidden; }
+.sbv-dir .look :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--sbv-bg); }
+.sbv-dir .look .hint { padding: 0 18px; color: var(--sbv-ink); font-family: var(--sbv-font); font-size: 22px; font-weight: 750; text-align: center; }
+.sbv-dir .look .hint em { font-style: normal; color: var(--sbv-main); }
+.sbv-play { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: rgb(10 12 16 / 0.72); color: #fff; font: 600 11.5px/22px var(--font-mono); cursor: pointer; }
+.sbv-play.wait { cursor: default; font-family: var(--font-ui); font-weight: 500; }
+.sbv-play .spin { width: 10px; height: 10px; }
+.sbv-dir .db { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; align-items: flex-start; }
+.sbv-dir h2 { font-size: 19px; font-weight: 750; display: flex; align-items: center; gap: 8px; }
+.sbv-dir p { color: var(--text-2); font-size: var(--fs-sm); }
+.sbv-dir .meta { color: var(--text-3); font-size: var(--fs-xs); margin-top: auto; }
+/* the look of a direction, one line in the same place on every card: name, a plain sentence, three small dots */
+.sbv-dir .sbv-look { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: var(--fs-xs); line-height: 1.5; color: var(--text-2); }
+.sbv-look .k { color: var(--text-3); }
+.sbv-look b { font-weight: 650; color: var(--text); }
+.sbv-look .sw { display: inline-flex; gap: 3px; align-self: center; }
+.sbv-look .sw i { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
+/* earlier versions of the board: one quiet link after the name card's facts, a small popover, a read-only view */
+.sbv-link { border: 0; padding: 0; background: none; font: inherit; color: var(--text-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; cursor: pointer; }
+.sbv-link:hover { color: var(--text); }
+.sbv-versions { display: inline-block; font-weight: 400; }
+.sbv-version-menu { min-width: 420px; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.sbv-version { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 10px; border-radius: var(--r-md); }
+.sbv-version:hover { background: var(--surface-2); }
+.sbv-version .what { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-sm); color: var(--text); }
+.sbv-version .what em { font-style: normal; font-size: var(--fs-xs); color: var(--text-3); }
+.sbv-grid.in-modal { padding: 0; }
+.sbv-card.static { cursor: default; }
+
+/* the batches shown before 换三个, folded under the new three */
+.sbv-earlier { display: flex; flex-direction: column; gap: 8px; margin-top: 22px; }
+.sbv-fold.sbv-batch summary { gap: 10px; }
+.sbv-batch summary b { color: var(--text); font-weight: 650; }
+.sbv-batch summary .when { color: var(--text-3); }
+.sbv-batch summary .names { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); }
+.sbv-batch[open] summary .names { visibility: hidden; }
+.sbv-dirs.small { gap: 12px; padding: 4px 10px 12px; }
+.sbv-dirs.small .sbv-dir .db { padding: 12px 14px 14px; gap: 8px; }
+.sbv-dirs.small .sbv-dir h2 { font-size: var(--fs-lg); }
+.sbv-dirs.small > .sbv-dir:not(.ghost) { animation: none; }
+.sbv-dropped { color: var(--text-3); font-size: var(--fs-xs); padding-left: 2px; }
+.sbv-dir .btn { margin-top: 2px; }
+/* 选了一个：那张标出来、写着在写分镜，别的变淡（在对话里选的也一样） */
+.sbv-dir { transition: border-color var(--dur-fast) var(--ease), transform var(--dur) var(--ease), opacity var(--dur) var(--ease); }
+.sbv-dir.picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.sbv-dir.dim { opacity: 0.42; }
+.sbv-dir-on { display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; color: var(--accent); font-size: var(--fs-sm); font-weight: 650; }
+.sbv-head .sbv-now { display: flex; align-items: center; gap: 8px; color: var(--text-2); }
+/* waiting for the directions (three empty frames were too empty): what was said, one line of what is
+   happening and about how long, and the cards' skeleton with a light sweeping across, the motion of 正在出示意图 */
+.sbv-waiting .said-label { color: var(--text-3); font-size: var(--fs-sm); }
+.sbv-waiting .sbv-head h1 { margin-top: 4px; }
+.sbv-head .sbv-now .btn { margin-left: 4px; }
+.sbv-dir.ghost { position: relative; pointer-events: none; }
+.sbv-dir.ghost::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, color-mix(in oklch, var(--text) 7%, transparent) 50%, transparent 70%); transform: translateX(-100%); animation: sbv-ghost-sweep 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; animation-delay: calc(var(--i, 0) * 0.25s); }
+.sbv-dir.ghost .look { background: var(--surface-2); }
+.sbv-ghost-bar { position: absolute; left: 30%; right: 30%; top: 50%; height: 3px; border-radius: 3px; background: color-mix(in oklch, var(--text) 10%, transparent); overflow: hidden; }
+.sbv-ghost-bar i { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: inherit; background: color-mix(in oklch, var(--accent) 60%, transparent); animation: sbv-sweep 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; animation-delay: calc(var(--i, 0) * 0.2s); }
+.sbv-dir.ghost .ph { display: block; height: 12px; border-radius: 6px; background: var(--surface-2); }
+.sbv-dir.ghost .ph.name { height: 18px; width: 58%; background: color-mix(in oklch, var(--text) 9%, var(--surface-2)); }
+.sbv-dir.ghost .ph.line1 { width: 92%; }
+.sbv-dir.ghost .ph.line2 { width: 68%; }
+.sbv-dir.ghost .ph.meta { width: 38%; height: 10px; margin-top: auto; }
+.sbv-dir.ghost .ph.btn { width: 88px; height: 36px; border-radius: var(--r-md); background: transparent; border: 1px solid var(--line); }
+.sbv-dir.ghost:nth-child(2) .ph.name { width: 50%; }
+.sbv-dir.ghost:nth-child(3) .ph.name { width: 64%; }
+.sbv-dir.ghost:nth-child(2) .ph.line2 { width: 60%; }
+/* on a light page the sweep is a light, not a shadow */
+:root[data-theme="light"] .sbv-dir.ghost::after { background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.8) 50%, transparent 70%); }
+@keyframes sbv-ghost-sweep { to { transform: translateX(100%); } }
+/* the directions come in where the skeleton was, one after another */
+.sbv-dirs > .sbv-dir:not(.ghost) { animation: sbv-rise 320ms var(--ease) backwards; }
+.sbv-dirs > .sbv-dir:not(.ghost):nth-child(2) { animation-delay: 90ms; }
+.sbv-dirs > .sbv-dir:not(.ghost):nth-child(3) { animation-delay: 180ms; }
+@keyframes sbv-rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .sbv-dir.ghost::after { animation: none; opacity: 0; }
+  .sbv-ghost-bar i { animation: none; width: 100%; opacity: 0.5; }
+  .sbv-dirs > .sbv-dir:not(.ghost) { animation: none; }
+}
+
+/* folded details: one line, opened on demand */
+.sbv-fold { width: 100%; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-sm); color: var(--text-2); }
+.sbv-fold summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; padding: 7px 10px; color: var(--text-3); user-select: none; }
+.sbv-fold summary::-webkit-details-marker { display: none; }
+.sbv-fold summary::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); flex: none; transition: transform var(--dur-fast) var(--ease); }
+.sbv-fold[open] summary::after { transform: rotate(45deg); }
+.sbv-fold summary:hover { color: var(--text); }
+.sbv-fold ul, .sbv-fold ol { margin: 0; padding: 0 12px 10px 28px; display: flex; flex-direction: column; gap: 4px; }
+.sbv-fold .more { display: flex; flex-direction: column; gap: 12px; padding: 4px 10px 12px; }
+.sbv-fold .more .beats { padding: 0 0 0 18px; }
+
+/* ── the film's name card ───────────────────────── */
+.sbv-name { display: flex; flex-direction: column; gap: 8px; padding: 26px var(--sbv-gutter) 6px; }
+.sbv-name h1 { font-size: 26px; font-weight: 800; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sbv-name h1 small { font-size: var(--fs-sm); font-weight: 400; color: var(--text-3); font-family: var(--font-ui); }
+.sbv-name .idea { color: var(--text-2); font-size: var(--fs-sm); }
+.sbv-picks { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.sbv-pick { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px 0 12px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-sm); cursor: pointer; }
+.sbv-pick small { color: var(--text-3); font-size: var(--fs-xs); }
+.sbv-pick em { font-style: normal; color: var(--text-3); font-size: var(--fs-xs); }
+.sbv-pick:hover:not(:disabled):not(.static) { border-color: var(--text-3); }
+.sbv-pick.open { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.sbv-pick.static { cursor: default; }
+.sbv-pick .sw { display: inline-flex; gap: 3px; }
+.sbv-pick .sw i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line); }
+.sbv-pick .chev { width: 6px; height: 6px; margin: -3px 2px 0; border-right: 1.5px solid var(--text-3); border-bottom: 1.5px solid var(--text-3); transform: rotate(45deg); }
+.sbv-menu { left: 0; right: auto; min-width: 300px; }
+.sbv-menu > button.on { background: var(--accent-soft); }
+.sbv-state { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 4px 0 10px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-2); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.sbv-state:not(:has(button)) { padding-right: 10px; }
+/* under the 生成成品 button: what it does and how long; while making, that the user can leave it */
+/* padding, not margin: `.sbv p` zeroes paragraph margins */
+.sbv-hint { padding: 0 var(--sbv-gutter); text-align: right; color: var(--text-3); font-size: var(--fs-xs); }
+/* above the shots: the cards / list switch, and what the pictures are (away from the one orange button up top) */
+.sbv-tools { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px var(--sbv-gutter) 0; }
+.sbv-stillnote { color: var(--text-2); font-size: var(--fs-sm); }
+/* shots already on the timeline: one line, fill in around them (default) or start afresh */
+.sbv .sbv-ask { margin: 8px var(--sbv-gutter) 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-2); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: var(--fs-sm); line-height: 1.6; }
+.sbv-ask > span:first-child { flex: 1 1 320px; }
+.sbv-ask .row { display: inline-flex; gap: 8px; }
+/* the film did not come out: where it stopped and why (the button up top says 接着做) */
+.sbv .sbv-alert { margin: 8px var(--sbv-gutter) 0; padding: 10px 14px; border-radius: 10px; border: 1px solid color-mix(in oklch, var(--danger) 45%, var(--line)); background: color-mix(in oklch, var(--danger) 10%, var(--surface)); color: var(--text); font-size: var(--fs-sm); line-height: 1.6; }
+
+/* ── the finished film ─────────────────────────── */
+.sbv-film { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: 18px; margin: 14px var(--sbv-gutter) 4px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+@container (max-width: 640px) { .sbv-film { grid-template-columns: 1fr; } }
+.sbv-film .v { position: relative; border-radius: 10px; overflow: hidden; background: #000; display: grid; place-items: center; max-height: 340px; }
+.sbv-film video { width: 100%; height: 100%; display: block; }
+.sbv-film .info { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 4px 4px 2px 0; }
+.sbv-film h2 { font-size: 18px; font-weight: 750; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sbv-film h2 small { font-size: var(--fs-sm); font-weight: 400; color: var(--text-3); }
+.sbv-film .look-at { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); }
+.sbv-film .look-at > span:nth-child(2) { flex: 1; min-width: 0; }
+.sbv-film .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+
+/* ── the emotion strip ─────────────────────────── */
+.sbv-curve { position: relative; height: 70px; margin: 14px var(--sbv-gutter) 0; }
+.sbv-curve svg { position: absolute; left: 0; top: 16px; width: 100%; height: 28px; overflow: visible; }
+.sbv-curve .segs { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; display: flex; gap: 2px; }
+.sbv-curve .segs button { border: 0; padding: 0; background: var(--surface-2); border-radius: 3px; font-size: 10.5px; color: var(--text-3); font-family: var(--font-mono); min-width: 0; overflow: hidden; cursor: pointer; }
+.sbv-curve .segs button:hover { color: var(--text); }
+.sbv-curve .segs button.key { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+.sbv-curve .segs button.sel { outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+.sbv-curve .lab { position: absolute; top: 0; transform: translateX(-50%); font-size: var(--fs-xs); color: var(--accent); white-space: nowrap; line-height: 14px; }
+.sbv-curve .lab.l0 { left: 0; transform: none; }
+.sbv-curve .lab.r0 { left: 100%; transform: translateX(-100%); }
+
+/* ── shots: cards (default) and the list ────────── */
+.sbv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; padding: 14px var(--sbv-gutter) 0; }
+.sbv-grid.tall { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.sbv-card { display: flex; flex-direction: column; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); overflow: hidden; text-align: left; padding: 0; font: inherit; color: inherit; cursor: pointer; transition: border-color var(--dur-fast) var(--ease); }
+.sbv-card:hover { border-color: var(--line-strong); }
+.sbv-card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.sbv-card.lit:not(.sel) { border-color: color-mix(in oklch, var(--text-3) 70%, var(--line)); }
+.sbv-card .body { padding: 10px 12px 13px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.sbv-card .vo { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-sm); line-height: 1.55; color: var(--text); }
+.sbv-card.add { align-items: center; justify-content: center; gap: 6px; min-height: 180px; border-style: dashed; border-width: 1.5px; background: transparent; color: var(--text-3); font-size: var(--fs-sm); }
+.sbv-card.add span { font-size: 22px; line-height: 1; }
+.sbv-card.add:hover:not(:disabled) { color: var(--text); border-color: var(--text-3); }
+.sbv-face { position: relative; display: block; width: 100%; overflow: hidden; background: var(--sbv-bg); }
+.sbv-face video, .sbv-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sbv-face.dim > :is(video, img, .sbv-lines) { opacity: 0.45; }
+.sbv-lines { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; color: var(--sbv-ink); font-family: var(--sbv-font); font-weight: 700; font-size: var(--fs-lg); text-align: center; }
+.sbv-lines span:first-child { color: var(--sbv-main); }
+/* 还没画好：字放在偏上，下面一条进度说它还在画（只动 transform 和 opacity，减少动态效果时不动） */
+.sbv-face { container-type: inline-size; }
+.sbv-face.draft .sbv-lines { justify-content: flex-start; padding-top: 16%; }
+.sbv-wait { position: absolute; left: 0; right: 0; bottom: 16%; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--sbv-ink); pointer-events: none; }
+.sbv-wait .bar { position: relative; width: 40%; height: 3px; border-radius: 3px; background: color-mix(in oklch, var(--sbv-ink) 16%, transparent); overflow: hidden; }
+.sbv-wait .bar i { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: inherit; background: var(--sbv-main); opacity: 0; }
+.sbv-wait.working .bar i { opacity: 1; animation: sbv-sweep 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.sbv-wait.queued .bar i { width: 100%; animation: sbv-wait-breathe 2.6s ease-in-out infinite; }
+.sbv-wait .say { font: 500 11px/1 var(--font-ui); letter-spacing: 0.04em; opacity: 0.7; }
+.sbv-wait .say.took { margin-top: -3px; opacity: 0.5; }
+.sbv-wait.failed .say { opacity: 1; }
+/* over a faded still (the shot being animated or waiting for it): a dark band so the words read on any picture */
+.sbv-face.dim:has(> img) .sbv-wait { padding: 9px 0 8px; color: #fff; background: linear-gradient(to bottom, transparent, rgb(10 12 16 / 0.62) 28%, rgb(10 12 16 / 0.62) 72%, transparent); }
+.sbv-face.dim:has(> img) .sbv-wait .bar { background: rgb(255 255 255 / 0.2); }
+.sbv-wait.failed .bar { background: color-mix(in oklch, var(--danger) 70%, transparent); }
+@keyframes sbv-sweep { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes sbv-wait-breathe { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.5; } }
+/* a narrow wide card has no room for the words under the strip (they would hit the seconds); a tall one has */
+@container (max-width: 190px) { .sbv-wait { bottom: 12%; } .sbv-face:not(.tall) .sbv-wait .say { display: none; } .sbv-wait .bar { width: 56%; } .sbv-face.draft .sbv-lines { font-size: var(--fs-sm); padding-top: 12%; } }
+@media (prefers-reduced-motion: reduce) {
+  .sbv-wait.working .bar i { animation: none; width: 100%; opacity: 0.7; }
+  .sbv-wait.queued .bar i { animation: none; opacity: 0.35; }
+}
+.sbv-no { position: absolute; left: 8px; top: 8px; height: 20px; min-width: 26px; padding: 0 6px; border-radius: var(--r-sm); background: rgb(10 12 16 / 0.7); color: #fff; font: 600 11.5px/20px var(--font-mono); text-align: center; }
+.sbv-dur { position: absolute; right: 8px; bottom: 8px; height: 18px; padding: 0 6px; border-radius: 4px; background: rgb(10 12 16 / 0.7); color: #fff; font: 500 11px/18px var(--font-mono); }
+.sbv-tag { position: absolute; right: 8px; top: 8px; display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px; border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 650; }
+.sbv-tag .spin { width: 9px; height: 9px; border-color: rgb(255 255 255 / 0.35); border-top-color: #fff; }
+.sbv-tag.run { background: var(--sbv-fill); color: #fff; }
+.sbv-tag.wait { background: rgb(10 12 16 / 0.7); color: #fff; }
+.sbv-tag.warn { background: oklch(80% 0.14 85); color: oklch(22% 0.02 60); }
+.sbv-tag.bad { background: var(--danger-fill); color: var(--danger-fill-ink); }
+.sbv-tag.still { background: rgb(10 12 16 / 0.72); color: #fff; }
+.sbv-mark { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: var(--r-sm); border: 1px solid var(--accent); color: var(--accent); font-size: var(--fs-xs); white-space: nowrap; }
+.sbv-list { margin: 14px var(--sbv-gutter) 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.sbv-list table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sbv-list th { text-align: left; font-weight: 500; font-size: var(--fs-xs); color: var(--text-3); padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.sbv-list td { vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.sbv-list tr:last-child td { border-bottom: 0; }
+.sbv-list tr.sel td { background: var(--accent-soft); }
+.sbv-list .editable { cursor: text; border-radius: 4px; }
+.sbv-list .editable:hover { background: var(--surface-2); }
+.sbv-list textarea { width: 100%; min-height: 60px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--bg); color: var(--text); font: inherit; padding: 6px 8px; resize: vertical; box-sizing: border-box; }
+/* the list's picture opens the shot, as a card does; a tall (9:16) one is narrower, so its row is not twice as high */
+.sbv-pic { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-sm); background: none; overflow: hidden; cursor: pointer; transition: box-shadow var(--dur-fast) var(--ease); }
+.sbv-pic:has(.sbv-face.tall) { width: 84px; }
+.sbv-pic:hover { box-shadow: 0 0 0 1px var(--line-strong); }
+.sbv-list tr.lit:not(.sel) .sbv-pic { box-shadow: 0 0 0 1px color-mix(in oklch, var(--text-3) 70%, var(--line)); }
+/* under the list's picture (too narrow for words on it): the same strip, in the page's colours */
+.sbv-wait.below { position: static; align-items: flex-start; gap: 5px; margin-top: 7px; color: var(--text-2); }
+.sbv-wait.below .bar { width: 100%; background: color-mix(in oklch, var(--text-3) 22%, transparent); }
+.sbv-wait.below .bar i { background: var(--accent); }
+.sbv-wait.below .say { font-size: var(--fs-xs); line-height: 1.4; letter-spacing: 0; opacity: 1; }
+.sbv-wait.below .say.took { margin-top: -2px; color: var(--text-3); }
+.sbv-wait.below.failed { color: var(--danger); }
+/* 加一镜 under the last row, its + where the shot numbers are */
+.sbv-list tfoot td { padding: 0; border-top: 1px solid var(--line); }
+.sbv-add-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 0; background: transparent; color: var(--text-3); font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer; transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+.sbv-add-row span { width: 32px; text-align: center; font-size: var(--fs-lg); line-height: 1; }
+.sbv-add-row:hover:not(:disabled) { color: var(--text); background: var(--surface-2); }
+.sbv-add-row:disabled { opacity: 0.5; cursor: default; }
+
+/* ── one shot opened, on the right ──────────────── */
+.sbv-drawer { flex: 0 0 min(420px, 40%); border-left: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; min-width: 0; animation: sbv-in var(--dur) var(--ease); }
+@keyframes sbv-in { from { opacity: 0; transform: translateX(12px); } }
+@media (prefers-reduced-motion: reduce) { .sbv-drawer { animation: none; } }
+.sbv-drawer header { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 10px 0 18px; border-bottom: 1px solid var(--line); flex: none; }
+.sbv-drawer header b { font-size: var(--fs-lg); }
+.sbv-drawer header .muted { font-size: var(--fs-xs); }
+.sbv-drawer .body { flex: 1; overflow: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+.sbv-drawer video { width: 100%; border-radius: 10px; background: #000; display: block; }
+.sbv-drawer .sbv-face { border-radius: 10px; }
+.sbv-drawer .bad { color: var(--danger); font-size: var(--fs-sm); }
+.sbv-drawer footer { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-top: 1px solid var(--line); color: var(--text-3); font-size: var(--fs-xs); }
+.sbv-drawer footer .btn { margin-left: auto; }
+.sbv-f { display: flex; flex-direction: column; gap: 6px; }
+.sbv-f > span { font-size: var(--fs-xs); color: var(--text-3); }
+.sbv-f textarea { border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--bg); color: var(--text); font: inherit; font-size: var(--fs-sm); line-height: 1.55; padding: 8px 10px; resize: vertical; }
+.sbv-quick { display: flex; gap: 6px; flex-wrap: wrap; }
+.sbv-quick .chip { cursor: pointer; border: 1px solid var(--line); }
+.sbv-quick .chip svg { color: var(--accent); }
+.sbv-quick .chip:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+
+/* the drawer: animate this shot now */
+.sbv-animate { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: var(--fs-sm); }
+.sbv-animate .muted { display: inline-flex; align-items: center; gap: 7px; }
+
+/* the shared task line (src/web/ui/TaskLine.tsx) in the header pill and under the directions' heading */
+.sbv-state .ui-task { flex-wrap: nowrap; }
+.sbv-task { margin-top: 10px; max-width: 520px; }

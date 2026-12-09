@@ -1,0 +1,235 @@
+/* 编辑页的「画布」看法（设计稿第 12 版）：平时只有素材，没有框、没有线、没有按钮；选中才出工具条和改大小的角；
+   悬停或选中才出连线。一个主色（accent），其余是中性色；橙底上的字是白的。 */
+
+/* the root is .cnv, not .cv: .cv is the caption view (styles/app.css), and sharing the name put this background,
+   overflow and position on every caption in the preview and in exported videos */
+.cnv {
+  --cnv-canvas: color-mix(in oklch, var(--bg) 88%, black);
+  --cnv-dot: color-mix(in oklch, var(--line-strong) 70%, transparent);
+  --cnv-fill: color-mix(in oklch, var(--accent) 84%, black);
+  position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--cnv-canvas);
+}
+:root[data-theme="light"] .cnv { --cnv-canvas: color-mix(in oklch, var(--bg) 96%, black); }
+.cnv .react-flow { background: transparent; }
+.cnv .react-flow__pane { cursor: default; }
+.cnv.tool-hand .react-flow__pane { cursor: grab; }
+.cnv.tool-hand .react-flow__pane.dragging { cursor: grabbing; }
+.cnv.tool-text .react-flow__pane { cursor: text; }
+.cnv .react-flow__background-pattern { fill: var(--cnv-dot); }
+.cnv :is(button, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* cards: the picture only; selected gets the accent ring */
+.cnv .react-flow__node-card { padding: 0; border: 0; background: transparent; }
+.cnv-card { position: relative; width: 100%; height: 100%; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); color: var(--text); }
+.cnv-card > img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }
+.cnv-card.sel { box-shadow: 0 0 0 2px var(--accent); }
+.cnv-card.k-text { padding: 8px 12px; overflow: auto; font-size: var(--fs-md); line-height: 1.55; text-align: left; }
+.cnv-kind { display: block; font-size: 11.5px; color: var(--text-3); }
+.cnv-text { margin: 0; white-space: pre-wrap; word-break: break-word; }
+textarea.cnv-text { width: 100%; height: 100%; resize: none; border: 0; outline: none; background: transparent; color: inherit; font: inherit; padding: 0; }
+.cnv-dur { position: absolute; left: 6px; bottom: 6px; padding: 1px 6px; border-radius: var(--r-sm); background: oklch(12% 0.01 255 / 0.72); color: #fff; font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.cnv-hold { height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--text-3); font-size: var(--fs-sm); border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
+.cnv-dim { color: var(--text-3); }
+
+/* the line of small text: group title above the first card, name · origin below each card */
+.cnv-group, .cnv-cap { position: absolute; left: 0; max-width: max(100%, 320px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-sm); pointer-events: none; }
+.cnv-group { bottom: calc(100% + 6px); color: var(--text-3); }
+.cnv-cap { top: calc(100% + 6px); color: var(--text); max-width: calc(100% + 24px); }
+/* a card's name stops before the next card (cards in a row are 32px apart); English and long names are cut with … */
+
+/* resize corners: small white squares with an accent edge, only when selected */
+/* resize handles keep their screen size at any zoom. React Flow only stops them shrinking (inline scale = max(1, 1/zoom));
+   this makes it 1/zoom both ways, from --cnv-z, which CanvasView sets on every viewport move without re-rendering */
+.cnv .cnv-handle { width: 8px; height: 8px; border-radius: 2px; background: #fff; border: 1.5px solid var(--accent); scale: calc(1 / var(--cnv-z, 1)) !important; }
+.cnv .cnv-line { border-color: transparent; }
+.cnv .cnv-port { opacity: 0; width: 1px; height: 1px; min-width: 0; min-height: 0; border: 0; pointer-events: none; }
+
+/* the lines shown on hover */
+.cnv .react-flow__edge.cnv-link path { stroke: var(--text-3); stroke-width: 1.5; opacity: 0.85; vector-effect: non-scaling-stroke; }
+
+/* toolbar over the selection */
+.cnv-bar { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line-strong); box-shadow: var(--shadow-soft); }
+.cnv-bar button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--text); font-size: var(--fs-md); cursor: pointer; }
+.cnv-bar button:hover { background: var(--surface-3); }
+.cnv-bar button[aria-label] { width: 32px; padding: 0; justify-content: center; color: var(--text-2); }
+.cnv-sep { width: 1px; height: 20px; margin: 0 2px; background: var(--line-strong); }
+.cnv-count { padding: 0 8px; color: var(--text-2); font-size: 12.5px; }
+
+/* the four tools at the bottom, the zoom menu at the bottom right */
+.cnv-tools { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 5; display: flex; gap: 2px; padding: 4px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-soft); }
+.cnv-tools button { width: 36px; height: 36px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.cnv-tools button:hover { background: var(--surface-2); color: var(--text); }
+/* the tool in use: same selected look as .seg (brand fill), so it reads in light mode too */
+.cnv-tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cnv-tools button.on, .cnv-tools button.on:hover { background: var(--accent-fill); color: var(--accent-fill-ink); }
+/* left of the 「AI 生成」 ball's home corner (56px ball + 16px gap + 16px edge), so the ball never covers 100% */
+.cnv-zoom { position: absolute; right: 88px; bottom: 16px; z-index: 5; height: var(--h-md); padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; cursor: pointer; }
+.cnv-zoom:hover { color: var(--text); }
+
+/* empty canvas */
+.cnv-empty { position: absolute; inset: 0; margin: auto; width: min(440px, calc(100% - 32px)); height: fit-content; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; color: var(--text-2); pointer-events: none; z-index: 4; }
+
+/* the marquee */
+.cnv .react-flow__selection { background: var(--accent-soft); border: 1.5px dashed color-mix(in oklch, var(--accent) 60%, transparent); border-radius: 4px; }
+.cnv .react-flow__nodesselection-rect { background: transparent; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cnv * { transition: none !important; }
+}
+
+/* the plus on the right of a card: shown on hover or when selected (design v12, after TapNow) */
+/* the plus (PlusLayer.tsx): one for the selection, in React Flow's toolbar layer, so its size does not follow the zoom */
+.cnv-plus-bar { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }
+.cnv-plus-bar .cnv-plus { pointer-events: auto; }
+.cnv-plus { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 0; background: #fff; color: oklch(20% 0.01 60); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px oklch(0% 0 0 / 0.35); }
+.cnv-plus:hover { background: var(--accent-fill); color: var(--accent-fill-ink); }
+.cnv-plus:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* a line from each card to the plus, in screen pixels (same width at any zoom) */
+.cnv-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; overflow: visible; }
+.cnv-wires path { fill: none; stroke: color-mix(in oklch, var(--text) 55%, transparent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+/* a placeholder: not sent yet (dashed, faint), not to be confused with 生成中 or 没做出来 */
+.cnv-draft { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; border: 1.5px dashed color-mix(in oklch, var(--accent) 55%, transparent); border-radius: var(--r-md); background: color-mix(in oklch, var(--accent) 7%, transparent); color: var(--text-2); font-size: var(--fs-sm); text-align: center; }
+.cnv-draft b { color: var(--text); font-size: var(--fs-md); }
+.cnv-draft-state { color: var(--accent); font-size: 11.5px; }
+.cnv-draft-words { max-width: 100%; color: var(--text-3); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* a card still being made, or one that failed */
+.cnv-stop { margin-left: 6px; height: 22px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line-strong); background: transparent; color: var(--text-2); font-size: 11.5px; cursor: pointer; }
+.cnv-hold.err { flex-direction: column; gap: 2px; padding: 8px; text-align: center; border-color: color-mix(in oklch, var(--danger) 50%, transparent); color: var(--text-2); }
+.cnv-hold.err b { color: var(--danger); font-size: var(--fs-sm); }
+.cnv-hold.err span { font-size: var(--fs-xs); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* the generate bar at the bottom */
+/* the generate bar hangs next to its placeholder (DraftBar.tsx: React Flow's toolbar layer, no zoom) */
+.cnv-gen-anchor { z-index: 7; }
+.cnv-gen { position: relative; width: 600px; max-width: calc(100vw - 48px); display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-pop); }
+.cnv-gen-refs { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: var(--fs-sm); }
+.cnv-gen-refs .spacer, .cnv-gen-row .spacer { flex: 1; }
+.cnv-ref { position: relative; flex: none; width: 40px; height: 40px; border-radius: var(--r-md); overflow: hidden; background: var(--surface-3); display: inline-flex; align-items: center; justify-content: center; }
+.cnv-ref img { width: 100%; height: 100%; object-fit: cover; }
+.cnv-ref-text { padding: 2px; font-size: 10px; line-height: 1.2; color: var(--text-2); text-align: center; }
+.cnv-ref button { position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; background: oklch(12% 0.01 255 / 0.72); color: #fff; display: none; align-items: center; justify-content: center; cursor: pointer; }
+.cnv-ref:hover button, .cnv-ref button:focus-visible { display: inline-flex; }
+.cnv-ref.add { background: transparent; border: 1px dashed var(--line-strong); color: var(--text-3); }
+.cnv-gen-count { margin-left: 4px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnv-gen-count.warn { color: var(--warn); }
+.cnv-gen-prompt { width: 100%; min-height: 44px; max-height: 160px; resize: vertical; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; font-size: 13.5px; line-height: 1.65; padding: 0; }
+.cnv-gen-prompt::placeholder { color: var(--text-3); }
+.cnv .cnv-gen-prompt:focus-visible { outline: none; }
+.cnv-gen-warn { margin: 0; font-size: var(--fs-sm); color: var(--warn); }
+.cnv-gen-row { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.cnv-pick { position: relative; display: inline-flex; align-items: center; height: 28px; border-radius: 7px; color: var(--text-2); font-size: var(--fs-sm); }
+.cnv-pick:hover { background: var(--surface-2); color: var(--text); }
+.cnv-pick:first-child { color: var(--text); font-weight: var(--fw-bold); }
+.cnv-pick select { appearance: none; height: 100%; padding: 0 22px 0 8px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cnv-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 7px; }
+.cnv-pick-caret { position: absolute; right: 7px; transform: rotate(-90deg); pointer-events: none; }
+.cnv-window { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text-2); white-space: nowrap; }
+.cnv-gen-price { font-size: var(--fs-sm); color: var(--text-2); white-space: nowrap; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.cnv-send { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 0; background: var(--cnv-fill); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.cnv-send:disabled { background: var(--surface-3); color: var(--text-3); cursor: default; }
+.cnv .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cnv-ref.off { opacity: 0.4; filter: grayscale(1); }
+.cnv-unused { color: var(--text-3); }
+.cnv-err-acts { display: inline-flex; gap: 6px; margin-top: 4px; }
+.cnv-err-acts .cnv-stop { margin-left: 0; }
+/* a quiet note at the top of the canvas (undoing a paid step): out of the way, gone after a few seconds */
+.cnv-note { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 6; max-width: calc(100% - 32px); padding: 8px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow-soft); color: var(--text-2); font-size: 12.5px; pointer-events: none; }
+
+/* 资产改过 on a card made with an asset that changed since */
+.cnv-changed { position: absolute; right: 6px; top: 6px; z-index: 2; height: 20px; padding: 0 7px; border-radius: var(--r-sm); display: inline-flex; align-items: center; font-size: var(--fs-xs); font-weight: var(--fw-medium); background: oklch(20% 0.02 85 / 0.85); color: var(--warn); }
+
+/* assets riding along in the generate bar */
+.cnv-asset { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-sm); white-space: nowrap; }
+.cnv-asset button { width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+
+/* the asset library (TopBar 「资产」): from the right, over the canvas */
+.cnv-lib { position: fixed; right: 0; top: 48px; bottom: 0; z-index: 40; width: min(340px, 100%); display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line-strong); box-shadow: var(--shadow-pop); }
+.cnv-lib-head { height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 16px; font-size: var(--fs-lg); }
+.cnv-lib-head .spacer { flex: 1; }
+/* the two scopes: the app's own .seg (selected = brand fill), full width */
+.cnv-lib-tabs { display: flex; margin: 0 12px; }
+.cnv-lib-tabs button { flex: 1; height: 28px; }
+.cnv-lib-search { margin: 8px 12px 0; height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 9px; background: var(--bg-sunken); color: var(--text-3); }
+.cnv-lib-search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; font-size: 12.5px; }
+.cnv-lib-body { flex: 1; min-height: 0; overflow: auto; padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+.cnv-lib-empty { padding: 8px; font-size: 12.5px; line-height: 1.6; }
+.cnv-lib-fold { width: 100%; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text); font: inherit; font-size: 12.5px; cursor: pointer; }
+.cnv-lib-fold:hover { background: var(--surface-2); }
+.cnv-lib-fold > svg:first-child { transform: rotate(-90deg); transition: transform var(--duration-fast, 120ms) ease; }
+.cnv-lib-fold > svg.shut { transform: rotate(180deg); }
+.cnv-lib-row { position: relative; display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 18px; border-radius: var(--r-md); cursor: grab; }
+.cnv-lib-row:hover { background: var(--surface-2); }
+.cnv-lib-caret { width: 16px; height: 16px; padding: 0; border: 0; background: transparent; color: var(--text-3); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.cnv-lib-caret:disabled { visibility: hidden; }
+.cnv-lib-caret svg { transform: rotate(-90deg); }
+.cnv-lib-caret svg.shut { transform: rotate(180deg); }
+.cnv-lib-thumb { flex: none; width: 32px; height: 32px; border-radius: 7px; overflow: hidden; background: var(--surface-3); display: inline-flex; align-items: center; justify-content: center; color: var(--text-3); }
+.cnv-lib-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cnv-lib-swatch { flex: none; width: 32px; height: 32px; border-radius: 7px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-3); }
+.cnv-lib-name { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; font-size: 12.5px; }
+.cnv-lib-name b { display: inline-flex; align-items: center; gap: 4px; font-weight: var(--fw-bold); }
+.cnv-lib-name .cnv-dim { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnv-pin { color: var(--accent); display: inline-flex; }
+.cnv-lib-acts { display: none; gap: 2px; flex-wrap: wrap; justify-content: flex-end; max-width: 130px; }
+.cnv-lib-row:hover .cnv-lib-acts, .cnv-lib-row:focus-within .cnv-lib-acts { display: flex; }
+.cnv-lib-acts button { height: 22px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: var(--surface-3); color: var(--text-2); font-size: var(--fs-xs); cursor: pointer; white-space: nowrap; }
+.cnv-lib-acts button:hover { color: var(--text); }
+.cnv-lib-acts button.danger:hover { color: var(--danger); }
+.cnv-lib-pics { display: flex; gap: 6px; flex-wrap: wrap; padding: 4px 6px 6px 66px; }
+.cnv-lib-pics img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; }
+.cnv-lib-foot { margin: 0; padding: 10px 16px 14px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.55; }
+
+/* 存成资产 */
+.cnv-save { display: flex; flex-direction: column; gap: 12px; font-size: var(--fs-md); }
+.cnv-save label, .cnv-save-row { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 8px; }
+.cnv-save-row { display: flex; flex-wrap: wrap; }
+.cnv-save-row > span:first-child { width: 56px; }
+.cnv-save label > span, .cnv-save-row > span:first-child { color: var(--text-3); }
+.cnv-save input:not([type="checkbox"]) { height: 32px; padding: 0 10px; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--bg-sunken); color: var(--text); font: inherit; }
+.cnv-save-row .seg { flex-wrap: wrap; }
+.cnv-save-check { display: flex !important; gap: 8px; color: var(--text-2); }
+
+/* using results back: where a card went, the shot picker, the frame grab */
+.cnv-used { color: var(--accent); }
+.cnv-shots { display: flex; flex-direction: column; gap: 4px; max-height: 60vh; overflow: auto; }
+.cnv-shot { display: grid; grid-template-columns: 56px 64px 1fr; align-items: center; gap: 10px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.cnv-shot:hover:not(:disabled), .cnv-shot:focus-visible { background: var(--surface-2); }
+.cnv-shot:disabled { opacity: 0.5; cursor: progress; }
+.cnv-shot-thumb { width: 64px; height: 36px; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-3); display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-xs); }
+.cnv-shot-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cnv-shot-text { font-size: var(--fs-sm); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnv-grab { display: flex; flex-direction: column; gap: 8px; }
+.cnv-grab video { width: 100%; max-height: 50vh; border-radius: var(--r-md); background: #000; }
+.cnv-grab-at { margin-right: auto; font-variant-numeric: tabular-nums; }
+.cnv-gen-ai { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: var(--fs-sm); color: var(--accent); }
+.cnv-gen-count-pick { flex: none; }
+/* the asset library is open (fixed, 340 px on the right): the generate bar keeps to the space left of it */
+.cnv.lib-open .cnv-tools { left: calc((100% - 340px) / 2); }
+
+/* playing on the card: the media panel's pieces (MediaPreview.tsx), fitted to a card */
+.cnv-card .vthumb { cursor: inherit; }
+.cnv-thumb-play { border: 0; padding: 0; cursor: pointer; font: inherit; }
+.cnv-thumb-play:focus-visible { opacity: 1; transform: none; outline: 2px solid var(--accent); outline-offset: 2px; }
+.cnv-card .audio-row.cnv-audio { height: 100%; padding: 0 10px; border-radius: var(--r-md); }
+
+/* 自动摆的区域：只有一行标题，不画框。画在画布坐标里，跟着缩放；拖标题整区挪 */
+.cnv-region { position: absolute; left: 0; top: 0; height: 32px; pointer-events: none; }
+.cnv-region-in { height: 32px; display: flex; align-items: center; gap: 6px; transform-origin: 0 100%; }
+/* zoomed out, a title keeps a readable size (grows upward into the gap above its region); zoomed in it scales with the cards */
+.cnv .cnv-region-in { scale: min(2.5, max(1, calc(1 / var(--cnv-z, 1)))); }
+.cnv-region-in > * { pointer-events: auto; }
+.cnv-region-fold { width: 24px; height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-3); cursor: pointer; }
+.cnv-region-fold:hover { background: var(--surface-2); color: var(--text); }
+.cnv-region-fold:focus-visible, .cnv-region-more:focus-visible, .cnv-stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cnv-region-caret { transform: rotate(-90deg); transition: transform var(--dur-fast) var(--ease); }
+.cnv-region-caret.shut { transform: rotate(180deg); }
+.cnv-region-title { font-size: var(--fs-md); font-weight: var(--fw-bold); color: var(--text); white-space: nowrap; cursor: grab; user-select: none; }
+.cnv-region-title:active { cursor: grabbing; }
+.cnv-region-more { height: 24px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-3); font-size: var(--fs-sm); white-space: nowrap; cursor: pointer; }
+.cnv-region-more:hover { background: var(--surface-2); color: var(--text); }
+/* 一叠露出来的那张：左上角写下面还收着几张，点开铺开 */
+.cnv-stack { position: absolute; left: 6px; top: 6px; z-index: 2; height: 20px; padding: 0 7px; border: 0; border-radius: var(--r-sm); display: inline-flex; align-items: center; font-size: var(--fs-xs); font-weight: var(--fw-medium); background: var(--surface); color: var(--text-2); box-shadow: var(--shadow-soft); cursor: pointer; }
+.cnv-stack:hover, .cnv-stack.open { background: var(--accent-fill); color: var(--accent-fill-ink); }
+/* 「之前的分镜」每一版那一行上面的小标题 */
+.cnv-region-row { position: absolute; left: 0; top: 0; height: 18px; font-size: var(--fs-xs); color: var(--text-3); white-space: nowrap; pointer-events: none; }

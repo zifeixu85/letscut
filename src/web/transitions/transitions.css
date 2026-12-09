@@ -1,0 +1,82 @@
+/* Transitions: the 「转场」 tab, the inspector views, the timeline marks, the preview flash (src/web/transitions). */
+
+/* ---- library tab ---- */
+.tx-panel .panel-bar { padding-bottom: 6px; }
+.tx-target { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; height: 27px; padding: 0 10px 0 8px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg-sunken); color: var(--text-2); font-size: var(--fs-sm); cursor: pointer; transition: border-color var(--dur-fast), color var(--dur-fast); }
+.tx-target:hover { border-color: var(--line-strong); color: var(--text); }
+.tx-target:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tx-target > span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tx-target b { color: var(--text); font-weight: 600; }
+.tx-target .swatch { background: var(--k); flex: none; }
+.tx-target .tc { font: 500 var(--fs-xs) var(--font-mono); color: var(--text-3); flex: none; }
+.tx-hint { padding: 8px 12px 0; font-size: var(--fs-xs); color: var(--text-3); }
+.tx-grid .asset-thumb { aspect-ratio: auto; background: black; display: block; }
+.tx-grid .asset { cursor: grab; }
+.tx-grid .asset:active { cursor: grabbing; }
+.tx-grid .asset.tx-used .asset-thumb { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+.tx-grid .tx-add { width: auto; padding: 0 8px; gap: 4px; font-size: var(--fs-xs); font-weight: 650; grid-auto-flow: column; z-index: 2; }
+.tx-grid .tx-add:hover { filter: brightness(1.08); }
+.tx-grid .asset-name { display: flex; align-items: center; gap: 6px; }
+.tx-grid .asset-name svg { color: var(--text-3); flex: none; }
+.tx-grid .thumb-dur { z-index: 2; }
+.tx-empty { margin: 24px 16px; padding: 18px; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); display: grid; gap: 6px; color: var(--text-3); font-size: var(--fs-sm); }
+.tx-empty b { color: var(--text); font-size: var(--fs-md); }
+
+/* the animated tile: one canvas, layers on top of each other like the preview */
+.tx-thumb { position: relative; width: 100%; overflow: hidden; background: black; isolation: isolate; }
+.tx-thumb-layer { position: absolute; inset: 0; }
+.tx-thumb-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---- inspector ---- */
+.tx-insp-icon { width: 16px; height: 16px; display: grid; place-items: center; color: var(--accent); }
+.tx-pair { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+.tx-pair figure { margin: 0; display: grid; gap: 3px; min-width: 0; }
+.tx-pair figcaption { font-size: var(--fs-xs); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx-still { display: block; width: 100%; border-radius: var(--r-sm); overflow: hidden; background: black; border: 1px solid var(--line); }
+.tx-still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tx-arrow { color: var(--text-3); font-size: var(--fs-sm); }
+.tx-pair-play { position: absolute; inset: 0 0 auto; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-pop); animation: pop var(--dur) var(--ease); pointer-events: none; }
+.tx-field { display: grid; gap: 6px; font-size: var(--fs-sm); color: var(--text-2); }
+.tx-field > span { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tx-field small { color: var(--text-3); font-size: var(--fs-xs); }
+.tx-field .seg { width: 100%; }
+.tx-field .seg button { flex: 1; }
+.tx-select { height: 30px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg-sunken); color: var(--text); font: inherit; font-size: var(--fs-sm); font-weight: 600; }
+.tx-select:hover { border-color: var(--line-strong); }
+.tx-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tx-note { font-size: var(--fs-xs); color: var(--text-3); margin-top: -8px; }
+.enhance .tx-note { margin-top: 0; }
+/* three actions do not fit the inspector's width: 应用到本轨所有切点 gets its own line */
+.tx-insp .insp-actions { flex-wrap: wrap; }
+.tx-insp .insp-actions .tx-all { order: 3; flex-basis: 100%; justify-content: center; }
+.tx-link { align-self: flex-start; border: 0; background: transparent; padding: 0; color: var(--text-3); font: inherit; font-size: var(--fs-xs); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tx-link:hover { color: var(--text); }
+.tx-rows { display: grid; gap: 8px; }
+.tx-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tx-row > span { display: grid; gap: 1px; min-width: 0; }
+.tx-row b { font-size: var(--fs-sm); font-weight: 600; }
+.tx-row small { font-size: var(--fs-xs); color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx-row .chip { cursor: pointer; display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; flex: none; }
+
+/* ---- timeline ---- */
+.tx-band { position: absolute; top: 3px; z-index: 3; pointer-events: none; border-radius: 4px;
+  background: repeating-linear-gradient(-45deg, color-mix(in oklch, var(--text) 30%, transparent) 0 2px, transparent 2px 6px);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--text) 35%, transparent); }
+.tx-band.on { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.tx-pill { position: absolute; z-index: 4; transform: translate(-50%, -50%); height: 20px; min-width: 22px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); cursor: pointer; box-shadow: var(--shadow-soft);
+  transition: border-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast); }
+.tx-pill:hover { color: var(--text); border-color: var(--text-3); transform: translate(-50%, -50%) scale(1.08); }
+.tx-pill:active { transform: translate(-50%, -50%) scale(0.96); }
+.tx-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tx-pill.on { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--accent-fill-ink); }
+/* switched off (停用, V): faded like a switched-off clip (timeline/tracks.css .clip.off), the pill outlined dashed */
+.tx-band.off, .tx-pill.off { opacity: 0.5; }
+.tx-band.off.on, .tx-pill.off.on { opacity: 0.75; }
+.tx-pill.off { border-style: dashed; }
+.tx-drop { position: absolute; left: 0; right: 0; top: 0; z-index: 5; }
+.tx-cut { position: absolute; top: 2px; bottom: 2px; width: 0; border-left: 2px dashed color-mix(in oklch, var(--accent) 45%, transparent); transform: translateX(-1px); pointer-events: none; }
+.tx-cut.on { border-left: 2px solid var(--accent); box-shadow: 0 0 12px var(--accent); }
+
+/* ---- preview ---- */
+.tx-flash { position: absolute; inset: 0; pointer-events: none; }

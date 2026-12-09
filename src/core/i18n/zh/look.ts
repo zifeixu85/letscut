@@ -1,0 +1,23 @@
+/** 设置 › 外观: theme, accent colour, language (src/web/ui/AccentSettings.tsx, SettingsDialog) */
+export const look = {
+  title: "外观",
+  theme: "主题",
+  dark: "暗房",
+  light: "纸面",
+  system: "跟随系统",
+  accent: "主题色",
+  accentEach: "各工作台用各自的颜色",
+  accentOne: "全部统一",
+  accentHint: "主按钮和选中的东西用这个颜色。AI 的紫色和成功、警告、危险的颜色不变。",
+  accentUse: "统一用",
+  accentUseLabel: "统一用的颜色",
+  accentOf: (p: { name: string }) => `${p.name}的颜色`,
+  "color.tangerine": "橘",
+  "color.cobalt": "钴蓝",
+  "color.teal": "青",
+  "color.olive": "橄榄",
+  "color.rose": "玫红",
+  language: "语言",
+  langSystem: "跟随系统",
+  langHint: "切换后页面会重新载入。",
+};

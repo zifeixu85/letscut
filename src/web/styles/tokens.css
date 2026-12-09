@@ -1,0 +1,226 @@
+/* Editor design tokens — "暗房" (darkroom): warm graphite surfaces, a tangerine playhead,
+   violet for anything the AI touched. Light theme mirrors the hierarchy on warm paper.
+   规范见 docs/design-system.md。
+
+   主色分两种用法（2026-11-13 定）：
+   - --accent：当字、细线、描边、播放头用。亮色下就是实心色；暗色下亮一档，在深底上看得清。
+   - --accent-fill + --accent-fill-ink：实心色块（主按钮、分段选中、开关打开），上面一律白字，亮暗都过 4.5:1。
+   - --accent-ink 是旧的「压在 --accent 上的字」，暗色下是深色字；迁完的地方改用 fill 这一对，全迁完删掉它。
+   主色有五个预设，用 data-accent 选（根节点或工作台外框），见本文件最后和 src/web/ui/accent.ts。 */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* 层次（方向 A「机身」）：机身 --bg-sunken < 底 --bg < 面板 --surface < 浮起 --surface-2 < 按下 --surface-3。
+     面板之间靠底色差分，线只留在面板里面，而且淡 */
+  --bg: oklch(14.5% 0.006 60);
+  --bg-sunken: oklch(11.5% 0.005 60);
+  --surface: oklch(18.5% 0.007 60);
+  --surface-2: oklch(22% 0.008 60);
+  --surface-3: oklch(26% 0.009 60);
+  --line: oklch(100% 0 0 / 0.07);
+  --line-strong: oklch(100% 0 0 / 0.13);
+  --text: oklch(94% 0.01 75);
+  --text-2: oklch(76% 0.012 70);
+  /* 第三级的字（提示、时长、说明）：在 --surface、--surface-2、--surface-3、--bg 上都要过 4.5:1（以前 58%，压 --surface-2 只有 3.98） */
+  --text-3: oklch(65% 0.012 70);
+  --accent: oklch(74% 0.17 50);
+  --accent-ink: oklch(20% 0.04 52);
+  --accent-soft: oklch(74% 0.17 50 / 0.16);
+  --accent-fill: oklch(56.5% 0.145 50);
+  --accent-fill-ink: oklch(99% 0.01 60);
+  --wb-accent: var(--accent);
+  --ai: oklch(72% 0.15 295);
+  --ai-soft: oklch(72% 0.15 295 / 0.16);
+  /* 实心的 AI 色块（小角标）：白字。暗色的 --ai 太亮，白字只有 2.6:1，实心块用这个 */
+  --ai-fill: oklch(55% 0.18 295);
+  --ai-fill-ink: oklch(99% 0.01 60);
+  /* 状态色的实心块（出错提示、录制角标、计数角标）：--danger / --ok / --warn 是写字画线用的，暗色下太亮 */
+  --danger-fill: oklch(56% 0.2 25);
+  --danger-fill-ink: oklch(99% 0.01 60);
+  --ok-fill: oklch(52% 0.13 155);
+  --ok-fill-ink: oklch(99% 0.01 60);
+  /* 浅琥珀底配深字（白字压不住琥珀色，深字 8.6:1） */
+  --warn-fill: oklch(78% 0.15 80);
+  --warn-fill-ink: oklch(22% 0.04 70);
+  /* 信息蓝的实心块（如切片台「长切片」标签）：白字 5.3:1 */
+  --info-fill: oklch(52% 0.15 250);
+  --info-fill-ink: oklch(99% 0.01 60);
+  --danger: oklch(66% 0.19 25);
+  --danger-soft: oklch(66% 0.19 25 / 0.15);
+  --ok: oklch(74% 0.14 155);
+  --warn: oklch(80% 0.14 85);
+
+  /* 轨道色避开警告黄、危险红、成功绿和 AI 紫（2026-11-13） */
+  --trk-video: oklch(64% 0.08 240);
+  --trk-overlay: oklch(64% 0.09 225);
+  --trk-caption: oklch(72% 0.09 350);
+  --trk-text: oklch(68% 0.07 325);
+  --trk-voice: oklch(70% 0.09 190);
+  --trk-music: oklch(68% 0.07 265);
+  --trk-sfx: oklch(70% 0.09 120);
+  /* 吸附线：正文色，不用 AI 紫，也和主色的播放头分开 */
+  --snap: var(--text);
+
+  /* 三档阴影：--hl 面板和按钮顶上一条高光；--shadow-soft 卡片；--shadow-pop 菜单、弹窗这类浮起的一层 */
+  --hl: inset 0 1px 0 oklch(100% 0 0 / 0.045);
+  /* 实心主色块（主按钮、分段选中）顶上的高光 */
+  --hl-fill: inset 0 1px 0 oklch(100% 0 0 / 0.16);
+  /* 浮起的一层（菜单、右键菜单）：暗色比面板亮一档；亮色是白底，靠阴影浮起来 */
+  --pop: var(--surface-2);
+  --pop-hover: var(--surface-3);
+  --shadow-soft: 0 1px 2px oklch(0% 0 0 / 0.4), 0 6px 16px -10px oklch(0% 0 0 / 0.6);
+  --shadow-pop: 0 18px 44px -14px oklch(0% 0 0 / 0.75), 0 0 0 1px oklch(100% 0 0 / 0.08), inset 0 1px 0 oklch(100% 0 0 / 0.07);
+  --grain-opacity: 0.03;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: oklch(94% 0.008 80);
+  --bg-sunken: oklch(90.5% 0.01 78);
+  --surface: oklch(99.3% 0.003 80);
+  --surface-2: oklch(96.6% 0.006 80);
+  --surface-3: oklch(92.6% 0.008 80);
+  --line: oklch(28% 0.02 60 / 0.1);
+  --line-strong: oklch(28% 0.02 60 / 0.19);
+  --text: oklch(22% 0.012 60);
+  --text-2: oklch(40% 0.012 60);
+  --text-3: oklch(50% 0.012 60);
+  --accent: oklch(56.5% 0.145 50);
+  --accent-ink: oklch(99% 0.01 60);
+  --accent-soft: oklch(56.5% 0.145 50 / 0.13);
+  --accent-fill: oklch(56.5% 0.145 50);
+  --accent-fill-ink: oklch(99% 0.01 60);
+  --wb-accent: var(--accent);
+  /* AI 紫当字用（小标签、AI 标记）：在每层底色上过 4.5:1；以前 55% 压 --surface-2 只有 4.41 */
+  --ai: oklch(52% 0.18 295);
+  --ai-soft: oklch(55% 0.18 295 / 0.12);
+  --ai-fill: oklch(55% 0.18 295);
+  --ai-fill-ink: oklch(99% 0.01 60);
+  --danger-fill: oklch(56% 0.2 25);
+  --danger-fill-ink: oklch(99% 0.01 60);
+  --ok-fill: oklch(52% 0.13 155);
+  --ok-fill-ink: oklch(99% 0.01 60);
+  --warn-fill: oklch(78% 0.15 80);
+  --warn-fill-ink: oklch(22% 0.04 70);
+  /* 信息蓝的实心块（如切片台「长切片」标签）：白字 5.3:1 */
+  --info-fill: oklch(52% 0.15 250);
+  --info-fill-ink: oklch(99% 0.01 60);
+  --danger: oklch(56% 0.2 25);
+  --danger-soft: oklch(56% 0.2 25 / 0.1);
+  --ok: oklch(55% 0.14 155);
+  --warn: oklch(62% 0.14 75);
+  --trk-video: oklch(56% 0.09 240);
+  --trk-overlay: oklch(58% 0.1 225);
+  --trk-caption: oklch(62% 0.1 350);
+  --trk-text: oklch(60% 0.08 325);
+  --trk-voice: oklch(58% 0.09 190);
+  --trk-music: oklch(56% 0.08 265);
+  --trk-sfx: oklch(58% 0.1 120);
+  --snap: var(--text);
+  --hl: inset 0 1px 0 oklch(100% 0 0 / 0.8);
+  --hl-fill: inset 0 1px 0 oklch(100% 0 0 / 0.16);
+  --pop: var(--surface);
+  --pop-hover: var(--surface-2);
+  --shadow-soft: 0 1px 2px oklch(30% 0.02 60 / 0.12), 0 6px 16px -10px oklch(30% 0.02 60 / 0.2);
+  --shadow-pop: 0 18px 44px -14px oklch(30% 0.02 60 / 0.3), 0 0 0 1px oklch(28% 0.02 60 / 0.1);
+  --grain-opacity: 0.03;
+}
+
+:root {
+  --font-ui: "Noto Sans SC Variable", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 20px;
+  --fs-hero: clamp(28px, 2.2vw + 14px, 44px);
+  /* 尺子（方向 A，11-13）。圆角四档 + 胶囊（999px）和圆（50%）：
+     --r-sm 小标记、片段、分段里的按钮；--r-md 按钮、输入框、菜单项；--r-lg 卡片、面板、菜单；--r-xl 弹窗、首页输入框 */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-xl: 14px;
+  /* 控件高四档：--h-xs 小标签；--h-sm 小按钮、图标按钮；--h-md 按钮、输入框、菜单项；--h-lg 大按钮、步骤条 */
+  --h-xs: 22px;
+  --h-sm: 26px;
+  --h-md: 30px;
+  --h-lg: 38px;
+  /* 字重三档：正文、按钮和标签、标题。logo 和首页大标题例外 */
+  --fw-regular: 400;
+  --fw-medium: 560;
+  --fw-bold: 700;
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --track-h: 46px;
+  --header-w: 132px;
+}
+/* 英文界面：西文先用西文字体（编辑页带着 Noto Sans；没加载时用系统字体），中文数据再落到思源黑体。
+   只用思源黑体时，“ ” ’ 是全角字形，英文里看着像多了空格（doesn’ t）。 */
+:root:lang(en) { --font-ui: "Noto Sans Variable", system-ui, "Noto Sans SC Variable", "PingFang SC", sans-serif; }
+
+/* ── 主题色预设（src/web/ui/accent.ts） ──
+   实心色（fill）两套主题相同，白字过 4.5:1；--accent 暗色下亮一档。
+   --wb-accent 跟着重新声明：var() 在声明它的元素上取值，不重新声明的话工作台外框里还是根节点的颜色。
+   :root[…] 和 […] 都写：根节点上 [data-accent] 的权重低于 :root[data-theme]，要靠 :root[data-accent] 同权重、写在后面才生效。 */
+/* 橘：剪辑台 */
+:root[data-accent="tangerine"], [data-accent="tangerine"] {
+  --accent: oklch(74% 0.17 50); --accent-soft: oklch(74% 0.17 50 / 0.16); --accent-ink: oklch(20% 0.04 50);
+  --accent-fill: oklch(56.5% 0.145 50); --accent-fill-ink: oklch(99% 0.01 60); --wb-accent: var(--accent);
+}
+:root[data-theme="light"][data-accent="tangerine"], :root[data-theme="light"] [data-accent="tangerine"] {
+  --accent: oklch(56.5% 0.145 50); --accent-soft: oklch(56.5% 0.145 50 / 0.13); --accent-ink: oklch(99% 0.01 60); --wb-accent: var(--accent);
+}
+/* 钴蓝：包装台 */
+:root[data-accent="cobalt"], [data-accent="cobalt"] {
+  --accent: oklch(74% 0.135 255); --accent-soft: oklch(74% 0.135 255 / 0.16); --accent-ink: oklch(20% 0.04 255);
+  --accent-fill: oklch(55.5% 0.17 255); --accent-fill-ink: oklch(99% 0.01 60); --wb-accent: var(--accent);
+}
+:root[data-theme="light"][data-accent="cobalt"], :root[data-theme="light"] [data-accent="cobalt"] {
+  --accent: oklch(55.5% 0.17 255); --accent-soft: oklch(55.5% 0.17 255 / 0.13); --accent-ink: oklch(99% 0.01 60); --wb-accent: var(--accent);
+}
+/* 青：多语言台 */
+:root[data-accent="teal"], [data-accent="teal"] {
+  --accent: oklch(74% 0.12 200); --accent-soft: oklch(74% 0.12 200 / 0.16); --accent-ink: oklch(20% 0.04 200);
+  --accent-fill: oklch(54% 0.09 200); --accent-fill-ink: oklch(99% 0.01 60); --wb-accent: var(--accent);
+}
+:root[data-theme="light"][data-accent="teal"], :root[data-theme="light"] [data-accent="teal"] {
+  --accent: oklch(54% 0.09 200); --accent-soft: oklch(54% 0.09 200 / 0.13); --accent-ink: oklch(99% 0.01 60); --wb-accent: var(--accent);
+}
+/* 橄榄：切片台 */
+:root[data-accent="olive"], [data-accent="olive"] {
+  --accent: oklch(74% 0.13 120); --accent-soft: oklch(74% 0.13 120 / 0.16); --accent-ink: oklch(20% 0.04 120);
+  --accent-fill: oklch(54.5% 0.125 120); --accent-fill-ink: oklch(99% 0.01 60); --wb-accent: var(--accent);
+}
+:root[data-theme="light"][data-accent="olive"], :root[data-theme="light"] [data-accent="olive"] {
+  --accent: oklch(54.5% 0.125 120); --accent-soft: oklch(54.5% 0.125 120 / 0.13); --accent-ink: oklch(99% 0.01 60); --wb-accent: var(--accent);
+}
+/* 玫红：混剪台 */
+:root[data-accent="rose"], [data-accent="rose"] {
+  --accent: oklch(74% 0.19 350); --accent-soft: oklch(74% 0.19 350 / 0.16); --accent-ink: oklch(20% 0.04 350);
+  --accent-fill: oklch(57.5% 0.19 350); --accent-fill-ink: oklch(99% 0.01 60); --wb-accent: var(--accent);
+}
+:root[data-theme="light"][data-accent="rose"], :root[data-theme="light"] [data-accent="rose"] {
+  --accent: oklch(57.5% 0.19 350); --accent-soft: oklch(57.5% 0.19 350 / 0.13); --accent-ink: oklch(99% 0.01 60); --wb-accent: var(--accent);
+}
+
+/* 多语言台在 S3 交付前不改：它在自己范围里定了 --accent / --accent-ink，实心色先跟它走 */
+.wb-localize, .wb-localize-modal-back, .wb-localize-tip { --accent-fill: var(--accent); --accent-fill-ink: var(--accent-ink); }
+/* 方向 A 的新尺子和底色也先不给它：锁回 11-13 以前的值，S3 交付后删掉这三段 */
+.wb-localize, .wb-localize-modal-back, .wb-localize-tip {
+  --r-sm: 5px; --r-md: 8px; --r-lg: 12px; --r-xl: 18px;
+  --pop: var(--surface); --pop-hover: var(--surface-2);
+  --bg: oklch(15.5% 0.006 60); --bg-sunken: oklch(12.5% 0.005 60); --surface: oklch(19% 0.007 60);
+  --surface-2: oklch(22.5% 0.008 60); --surface-3: oklch(27% 0.009 60);
+  --line: oklch(30% 0.008 60 / 0.7); --line-strong: oklch(38% 0.01 60);
+  --shadow-pop: 0 18px 48px -12px oklch(0% 0 0 / 0.65), 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --shadow-soft: 0 6px 20px -8px oklch(0% 0 0 / 0.5);
+}
+:root[data-theme="light"] .wb-localize, :root[data-theme="light"] .wb-localize-modal-back, :root[data-theme="light"] .wb-localize-tip {
+  --bg: oklch(96.5% 0.008 80); --bg-sunken: oklch(93% 0.009 80); --surface: oklch(99% 0.004 80);
+  --surface-2: oklch(95.5% 0.007 80); --surface-3: oklch(91% 0.009 80);
+  --line: oklch(85% 0.01 75 / 0.9); --line-strong: oklch(78% 0.012 75);
+  --shadow-pop: 0 18px 48px -12px oklch(30% 0.02 60 / 0.28), 0 0 0 1px oklch(30% 0.02 60 / 0.08);
+  --shadow-soft: 0 6px 20px -10px oklch(30% 0.02 60 / 0.25);
+}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#3A322C"/>
+      <stop offset="0.55" stop-color="#1E1916"/>
+      <stop offset="1" stop-color="#110E0C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.18" r="0.75">
+      <stop offset="0" stop-color="#FF8A3D" stop-opacity="0.32"/>
+      <stop offset="0.6" stop-color="#FF8A3D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="clip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8EE"/>
+      <stop offset="1" stop-color="#E9DFD1"/>
+    </linearGradient>
+    <linearGradient id="clipDim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8D8178"/>
+      <stop offset="1" stop-color="#6E635B"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB16E"/>
+      <stop offset="1" stop-color="#FF6A1F"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9C3FF"/>
+      <stop offset="1" stop-color="#8F63FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  </g>
+  <g clip-path="url(#sq)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+    <rect x="100" y="100" width="824" height="3" fill="#FFFFFF" opacity="0.12"/>
+
+    <!-- timeline clips -->
+    <rect x="214" y="352" width="420" height="92" rx="30" fill="url(#clip)"/>
+    <rect x="214" y="486" width="208" height="92" rx="30" fill="url(#clip)"/>
+    <rect x="560" y="486" width="250" height="92" rx="30" fill="url(#clip)"/>
+    <rect x="214" y="620" width="300" height="92" rx="30" fill="url(#clipDim)"/>
+    <rect x="556" y="620" width="254" height="92" rx="30" fill="url(#clipDim)"/>
+
+    <!-- the cut: a removed slice ghosted between the middle clips -->
+    <rect x="438" y="486" width="106" height="92" rx="24" fill="none" stroke="#FF8A3D" stroke-width="6" stroke-dasharray="14 12" opacity="0.75"/>
+
+    <!-- playhead -->
+    <rect x="482" y="250" width="20" height="560" rx="10" fill="url(#head)" filter="url(#soft)" opacity="0.55"/>
+    <rect x="484" y="262" width="16" height="540" rx="8" fill="url(#head)"/>
+    <path d="M452 236 h80 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -4 8 l-36 28 a10 10 0 0 1 -12 0 l-36 -28 a10 10 0 0 1 -4 -8 v-26 a10 10 0 0 1 10 -10 z" fill="url(#head)"/>
+
+    <!-- AI spark -->
+    <path d="M760 190 C770 248 790 268 848 278 C790 288 770 308 760 366 C750 308 730 288 672 278 C730 268 750 248 760 190 Z" fill="url(#spark)"/>
+    <circle cx="840" cy="372" r="15" fill="#B897FF" opacity="0.9"/>
+  </g>
+  <rect x="100.5" y="100.5" width="823" height="823" rx="185.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.07"/>
+</svg>

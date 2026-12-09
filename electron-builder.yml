@@ -1,0 +1,98 @@
+appId: io.github.zifeixu85.letscut
+productName: Letscut
+executableName: Letscut
+copyright: "Letscut contributors"
+directories:
+  output: release
+  buildResources: resources/icon
+asar: false
+files:
+  - src/desktop/main.cjs
+  - src/desktop/render-graphic.cjs
+  - src/server/motion/render-motion.cjs
+  - src/server/recording/render-page.cjs
+  - src/desktop/preload.cjs
+  - src/desktop/recording-bar.cjs
+  - src/desktop/external-follow.cjs
+  - dist/app/**
+  - package.json
+  - "!node_modules/**"
+extraResources:
+  - from: dist/web
+    to: web
+  - from: resources/builtin-sfx/kenney-interface-v1
+    to: sfx
+  - from: .tmp/local-asr-package-resources/local-asr
+    to: asr
+  - from: resources/fonts
+    to: fonts
+  - from: resources/models
+    to: models
+  - from: bin/ffmpeg-licenses
+    to: licenses/ffmpeg
+  # three.js for 3D motion graphics (served at /vendor/three/, read by the offscreen renderer)
+  - from: node_modules/three
+    to: vendor/three
+    filter:
+      - build/three.module.js
+      - build/three.core.js
+      - examples/jsm/**
+      - LICENSE
+  # 代码动画的动效库（docs/requests/motion.md）：渲染器经 aicut://motion/vendor/<id>.js 读
+  - from: node_modules/lottie-web/build/player/lottie_svg.min.js
+    to: vendor/motion/lottie.js
+  - from: node_modules/animejs/dist/bundles/anime.umd.min.js
+    to: vendor/motion/anime.js
+  - from: node_modules/vivus/dist/vivus.min.js
+    to: vendor/motion/vivus.js
+  - from: node_modules/@mojs/core/dist/mo.umd.js
+    to: vendor/motion/mojs.js
+  - from: node_modules/d3/dist/d3.min.js
+    to: vendor/motion/d3.js
+  - from: node_modules/matter-js/build/matter.min.js
+    to: vendor/motion/matter.js
+  - from: node_modules/three-globe/dist/three-globe.min.js
+    to: vendor/motion/globe.js
+  # Tone.js（MIT）：讲解片的配乐和合成音效在离屏页面里用它渲染（src/server/motion/renderer.ts 的 toneFile）。
+  # 2026-11-12 之前漏了这一条，安装版里「生成成品」做到配乐就停下
+  - from: node_modules/tone/build/Tone.js
+    to: vendor/motion/tone.js
+  - from: node_modules/tone/LICENSE.md
+    to: licenses/tone/LICENSE.md
+# the programs built for one system: each platform's own list is added to the one above
+mac:
+  extraResources:
+    - from: bin/ffmpeg
+      to: bin/ffmpeg
+    - from: bin/ffprobe
+      to: bin/ffprobe
+    - from: bin/aicut-vision
+      to: bin/aicut-vision
+    - from: bin/aicut-recorder
+      to: bin/aicut-recorder
+  target:
+    - target: dir
+      arch: arm64
+  icon: resources/icon/icon.icns
+  category: public.app-category.video
+  identity: null
+  hardenedRuntime: false
+  extendInfo:
+    NSMicrophoneUsageDescription: Letscut用麦克风录一段声音，用来复刻配音（复刻前会先请你确认），或者录屏时录你的讲话；录音只存在这台 Mac 上。Letscut uses the microphone to record a voice sample for voice cloning (it asks you first), or your voice while screen recording; recordings stay on this Mac.
+    NSCameraUsageDescription: Letscut录屏时用摄像头录你的人像，单独存一条，录完可以改位置和大小；只存在这台 Mac 上。Letscut uses the camera to record you while screen recording, as a separate track you can move and resize later; it stays on this Mac.
+# Windows (x64): an NSIS installer, not signed yet (SmartScreen warns on first start). No aicut-vision there: picture
+# analysis is not in the Windows version (src/server/enhance/vision.ts says so). `pnpm package:win` builds it.
+win:
+  extraResources:
+    - from: bin/ffmpeg.exe
+      to: bin/ffmpeg.exe
+    - from: bin/ffprobe.exe
+      to: bin/ffprobe.exe
+  target:
+    - target: nsis
+      arch: x64
+  icon: resources/icon/icon-1024.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+npmRebuild: false

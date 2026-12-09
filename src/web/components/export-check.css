@@ -1,0 +1,12 @@
+/* 导出窗口里的出片体检 */
+.xc { display: grid; gap: 8px; margin-top: 12px; max-height: 34vh; overflow-y: auto; }
+.xc-group { display: grid; gap: 6px; padding: 10px 12px; border-radius: 9px; background: var(--surface-2); }
+.xc-group.must { box-shadow: inset 2px 0 0 var(--accent); }
+.xc-group > b { font-weight: 600; font-size: var(--fs-md); }
+.xc-group > small { color: var(--text-3); font-size: var(--fs-sm); }
+.xc-group ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.xc-group li { display: grid; gap: 4px; font-size: var(--fs-md); }
+.xc-title { color: var(--text); }
+.xc-detail { color: var(--text-3); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.xc-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.xc-note { margin: 12px 0 0; color: var(--text-3); font-size: var(--fs-sm); }
